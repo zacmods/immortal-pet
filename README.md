@@ -14,6 +14,12 @@ By **ZacMods**. A Fabric mod for **Minecraft 26.4** that adds a collar your pet 
 - At a quarter health or less it stops fighting, limps to you and sits down, whimpering. It gets up and goes back to normal once it's healed to half health.
 - If it falls into the void, it comes back to you once you're standing somewhere safe.
 
+## How it looks
+
+- **Dogs and cats** keep their own collar in whatever color you dyed it, with a thin gold trim added next to it.
+- **Parrots, horses, donkeys, mules and llamas** get a small red leather collar with the same gold trim. Babies too.
+- Wolf armor hides the trim, and a llama's carpet covers most of its collar. It also doesn't show on a parrot riding on your shoulder.
+
 ## Which pets
 
 Dogs, cats, parrots, horses, donkeys, mules, llamas and anything else that has an owner. Only the owner can put the collar on.
@@ -30,4 +36,5 @@ Dogs, cats, parrots, horses, donkeys, mules, llamas and anything else that has a
 - **Damage and lowest health:** the two numbers near the top of `PetCollar.java`
 - **When a pet counts as weak, and how fast it moves:** the numbers at the top of `WeakPetGoal.java`
 - **Recipe:** `src/main/resources/data/zacs_pet_collar/recipe/pet_collar.json`
+- **Collar pictures:** `src/main/resources/assets/zacs_pet_collar/textures/entity/collar/`
 - **Text:** `src/main/resources/assets/zacs_pet_collar/lang/en_us.json`
