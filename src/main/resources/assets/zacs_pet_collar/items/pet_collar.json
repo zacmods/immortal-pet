@@ -1,0 +1,6 @@
+{
+	"model": {
+		"type": "minecraft:model",
+		"model": "zacs_pet_collar:item/pet_collar"
+	}
+}

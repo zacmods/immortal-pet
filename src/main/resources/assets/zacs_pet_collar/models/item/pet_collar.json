@@ -1,0 +1,6 @@
+{
+	"parent": "minecraft:item/generated",
+	"textures": {
+		"layer0": "zacs_pet_collar:item/pet_collar"
+	}
+}
