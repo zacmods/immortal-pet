@@ -4,6 +4,7 @@ import net.minecraft.client.KeyMapping;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
 import net.minecraft.client.gui.screens.worldselection.WorldCreationUiState;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.UUIDUtil;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityTypes;
@@ -65,6 +66,44 @@ public class PetCollarClientGameTests implements FabricClientGameTest {
 			context.setScreen(() -> new InventoryScreen(context.computeOnClient(client -> client.player)));
 			context.waitTicks(5);
 			context.takeScreenshot("petcollar_4_inventory");
+			context.setScreen(() -> null);
+			showEveryAnimal(context, world);
 		}
+	}
+
+	/** Lines up every kind of pet, with and without the collar, and photographs them from close by. */
+	private static void showEveryAnimal(ClientGameTestContext context, TestSingleplayerContext world) {
+		int[] id = context.computeOnClient(client -> UUIDUtil.uuidToIntArray(client.player.getUUID()));
+		String tame = "Tame:1b,Owner:[I;" + id[0] + "," + id[1] + "," + id[2] + "," + id[3] + "]";
+		context.runOnClient(client -> {
+			client.gui.hud.toggle();
+			client.options.fov().set(30);
+		});
+
+		// No collar, then red (vanilla's normal color), blue, yellow, white and black.
+		lineUp(context, world, tame, "dogs", 0, 1.6, "wolf", "-", "wolf", "CollarColor:14b", "wolf", "CollarColor:11b", "wolf", "CollarColor:4b", "wolf", "CollarColor:15b");
+		lineUp(context, world, tame, "cats", 1, 1.3, "cat", "-", "cat", "CollarColor:14b", "cat", "CollarColor:11b", "cat", "CollarColor:4b", "cat", "CollarColor:15b");
+		lineUp(context, world, tame, "horses", 2, 2.6, "horse", "-", "horse", "", "donkey", "", "mule", "");
+		lineUp(context, world, tame, "llamas", 3, 2.2, "llama", "-", "llama", "", "trader_llama", "", "parrot", "", "parrot", "-");
+		lineUp(context, world, tame, "babies", 4, 1.5, "wolf", "Age:-24000", "cat", "Age:-24000", "horse", "Age:-24000", "donkey", "Age:-24000", "mule", "Age:-24000", "llama", "Age:-24000");
+	}
+
+	/** Pairs of animal and extra data. "-" means no collar. */
+	private static void lineUp(ClientGameTestContext context, TestSingleplayerContext world, String tame, String name, int row, double gap, String... animals) {
+		int x = 200 + row * 60;
+		int count = animals.length / 2;
+
+		for (int i = 0; i < count; i++) {
+			String extra = animals[i * 2 + 1];
+			String data = extra.equals("-") ? "" : ",\"fabric:attachments\":{\"zacs_pet_collar:collared\":1b}" + (extra.isEmpty() ? "" : "," + extra);
+			world.getServer().runCommand("execute as @p at @s run summon minecraft:" + animals[i * 2] + " " + (x + (i - (count - 1) / 2.0) * gap)
+					+ " ~ 200 {NoAI:1b,Silent:1b,Rotation:[130f,0f]," + tame + data + "}");
+		}
+
+		double back = 2.0 + count * gap;
+		world.getServer().runCommand("execute as @p at @s run tp @s " + x + " ~ " + (200 - back) + " 0 8");
+		world.getConnection().waitForChunksRender();
+		context.waitTicks(30);
+		context.takeScreenshot("petcollar_show_" + name);
 	}
 }

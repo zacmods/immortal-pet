@@ -19,7 +19,11 @@
 		]
 	},
 	"mixins": [
-		"zacs_pet_collar.mixins.json"
+		"zacs_pet_collar.mixins.json",
+		{
+			"config": "zacs_pet_collar.client.mixins.json",
+			"environment": "client"
+		}
 	],
 	"depends": {
 		"fabricloader": ">=0.20.1",

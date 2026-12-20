@@ -8,10 +8,12 @@ import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
 
 import com.zacmods.petcollar.PetCollar;
 
-/** Adds the short "how to use it" lines under the collar's name. The text is in lang/en_us.json. */
+/** Draws collars on pets, and adds the short "how to use it" lines under the collar's name. The text is in lang/en_us.json. */
 public class PetCollarClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
+		CollarLayer.register();
+
 		ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> {
 			if (stack.is(PetCollar.COLLAR)) {
 				lines.add(Component.translatable("tooltip.zacs_pet_collar.put_on").withStyle(ChatFormatting.GRAY));

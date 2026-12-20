@@ -66,26 +66,6 @@ jobs:
               javap -cp "$CP" -c -p "$c" 2>&1 | awk -v m=" $m(" 'index($0, m) && /\(/ {f=1} f {print} f && /^$/ {f=0}' >> out/probe-code.txt || true
             done < ci/probe-code.txt
           fi
-      - name: TEMP where the game's own collars sit (positions only, no art)
-        if: always()
-        run: |
-          mkdir -p out
-          pip install -q pillow || pip install -q --break-system-packages pillow
-          python3 - > out/masks.txt 2>&1 <<'PY'
-          import glob, io, re, zipfile
-          from PIL import Image
-          jars = [j for j in glob.glob('.gradle/loom-cache/**/minecraft-clientOnly*.jar', recursive=True) if 'sources' not in j]
-          z = zipfile.ZipFile(jars[0])
-          pat = re.compile(r'assets/minecraft/textures/entity/(wolf|cat|parrot|horse|llama|nautilus)/.*png$')
-          for n in sorted(z.namelist()):
-              if not pat.match(n): continue
-              im = Image.open(io.BytesIO(z.read(n))).convert('RGBA')
-              print(n, im.size)
-              if 'collar' in n:
-                  for y in range(im.height):
-                      xs = [x for x in range(im.width) if im.getpixel((x, y))[3] > 0]
-                      if xs: print('  row', y, 'cols', xs)
-          PY
       - name: publish report to the ci/build branch
         if: always()
         run: |
