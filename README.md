@@ -11,7 +11,7 @@ By **ZacMods**. A Fabric mod for **Minecraft 26.4** that adds a collar your pet 
 
 - The pet takes **half damage** from everything, so it survives twice as many hits.
 - Its health never drops below **half a heart**. Nothing kills it, not even `/kill`.
-- At a quarter health or less it stops fighting, limps to you and lies down, whimpering. It gets up and goes back to normal once it's healed to half health.
+- At a quarter health or less it stops fighting, limps to you and sits down, whimpering. It gets up and goes back to normal once it's healed to half health.
 - If it falls into the void, it comes back to you once you're standing somewhere safe.
 
 ## Which pets
@@ -22,7 +22,7 @@ Dogs, cats, parrots, horses, donkeys, mules, llamas and anything else that has a
 
 - The collar doesn't heal. Feed the pet or use healing potions.
 - A hurt pet stays put if you told it to sit, if it's on a lead, or if you're riding it.
-- Horses, donkeys, mules and llamas can't teleport, so a hurt one only comes if you're within 32 blocks. They hang their head instead of lying down.
+- Horses, donkeys, mules and llamas can't teleport, so a hurt one only comes if you're within 32 blocks. They hang their head instead of sitting.
 - The server and every player need the mod and Fabric API.
 
 ## Changing things
