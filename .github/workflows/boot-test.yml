@@ -13,7 +13,7 @@ permissions:
   contents: write
 
 env:
-  MOD_ID: zacs_pet_collar
+  MOD_ID: zacs_immortal_pet_collar
 
 jobs:
   server:
@@ -55,7 +55,7 @@ jobs:
           mkdir -p out
           {
             echo "commit $GITHUB_SHA on $GITHUB_REF_NAME: server boot ${{ steps.boot.outcome }}"
-            grep -E '/(ERROR|WARN)\]|Exception|Caused by|Mixin|at net\.|at com\.zacmods|zacs_pet_collar' server.log | grep -vE 'Could not find a valid server icon|You are running in offline mode' | head -300 || true
+            grep -E '/(ERROR|WARN)\]|Exception|Caused by|Mixin|at net\.|at com\.zacmods|zacs_immortal_pet_collar' server.log | grep -vE 'Could not find a valid server icon|You are running in offline mode' | head -300 || true
           } > out/server.txt
           tail -150 server.log > out/server-tail.txt 2>/dev/null || true
           cp compile.log out/ 2>/dev/null || true
@@ -115,7 +115,7 @@ jobs:
           mkdir -p out
           {
             echo "commit $GITHUB_SHA on $GITHUB_REF_NAME: client boot ${{ steps.boot.outcome }}"
-            grep -E '/(ERROR|WARN)\]|Exception|Caused by|Mixin|at net\.|at com\.zacmods|zacs_pet_collar' client.log | head -300 || true
+            grep -E '/(ERROR|WARN)\]|Exception|Caused by|Mixin|at net\.|at com\.zacmods|zacs_immortal_pet_collar' client.log | head -300 || true
           } > out/client.txt
           tail -150 client.log > out/client-tail.txt 2>/dev/null || true
           cd out && git init -q && git checkout -q -b ci/client && git add . \
@@ -155,7 +155,7 @@ jobs:
         run: |
           mkdir -p out
           echo "commit $GITHUB_SHA on $GITHUB_REF_NAME: client game test ${{ steps.shots.outcome }}" > out/result.txt
-          grep -E '/(ERROR|WARN)\]|Exception|Caused by|AssertionError|at com\.zacmods|zacs_pet_collar' clienttest.log | grep -vE 'narrator|flite|Realms|SignedJWT|OpenAL|SoundSystem' | head -150 >> out/result.txt || true
+          grep -E '/(ERROR|WARN)\]|Exception|Caused by|AssertionError|at com\.zacmods|zacs_immortal_pet_collar' clienttest.log | grep -vE 'narrator|flite|Realms|SignedJWT|OpenAL|SoundSystem' | head -150 >> out/result.txt || true
           tail -80 clienttest.log > out/clienttest-tail.txt || true
           find . -path ./out -prune -o -name '*.png' -path '*screenshots*' -newer build.gradle -print -exec cp {} out/ \; || true
           cd out && git init -q && git checkout -q -b ci/screens && git add . \

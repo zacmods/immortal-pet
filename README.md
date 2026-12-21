@@ -1,4 +1,4 @@
-# Zac's Pet Collar
+# Immortal Pet Collar
 
 By **ZacMods**. A Fabric mod for **Minecraft 26.4** that adds a collar your pet can't die in.
 
@@ -35,6 +35,6 @@ Dogs, cats, parrots, horses, donkeys, mules, llamas and anything else that has a
 
 - **Damage and lowest health:** the two numbers near the top of `PetCollar.java`
 - **When a pet counts as weak, and how fast it moves:** the numbers at the top of `WeakPetGoal.java`
-- **Recipe:** `src/main/resources/data/zacs_pet_collar/recipe/pet_collar.json`
-- **Collar pictures:** `src/main/resources/assets/zacs_pet_collar/textures/entity/collar/`
-- **Text:** `src/main/resources/assets/zacs_pet_collar/lang/en_us.json`
+- **Recipe:** `src/main/resources/data/zacs_immortal_pet_collar/recipe/pet_collar.json`
+- **Collar pictures:** `src/main/resources/assets/zacs_immortal_pet_collar/textures/entity/collar/`
+- **Text:** `src/main/resources/assets/zacs_immortal_pet_collar/lang/en_us.json`

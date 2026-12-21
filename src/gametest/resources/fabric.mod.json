@@ -1,18 +1,18 @@
 {
 	"schemaVersion": 1,
-	"id": "zacs_pet_collar_test",
+	"id": "zacs_immortal_pet_collar_test",
 	"version": "1.0.0",
-	"name": "Zac's Pet Collar tests",
+	"name": "Immortal Pet Collar tests",
 	"environment": "*",
 	"entrypoints": {
 		"fabric-gametest": [
-			"com.zacmods.petcollar.test.PetCollarGameTests"
+			"com.zacmods.immortalpetcollar.test.PetCollarGameTests"
 		],
 		"fabric-client-gametest": [
-			"com.zacmods.petcollar.test.PetCollarClientGameTests"
+			"com.zacmods.immortalpetcollar.test.PetCollarClientGameTests"
 		]
 	},
 	"depends": {
-		"zacs_pet_collar": "*"
+		"zacs_immortal_pet_collar": "*"
 	}
 }

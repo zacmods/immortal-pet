@@ -6,7 +6,7 @@ loom {
 	splitEnvironmentSourceSets()
 
 	mods {
-		"zacs_pet_collar" {
+		"zacs_immortal_pet_collar" {
 			sourceSet sourceSets.main
 			sourceSet sourceSets.client
 		}
@@ -18,7 +18,7 @@ fabricApi {
 	// and are not included in the mod's jar.
 	configureTests {
 		createSourceSet = true
-		modId = "zacs_pet_collar_test"
+		modId = "zacs_immortal_pet_collar_test"
 		enableGameTests = true
 		enableClientGameTests = true
 		eula = true

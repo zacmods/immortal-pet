@@ -1,0 +1,11 @@
+{
+	"item.zacs_immortal_pet_collar.pet_collar": "Pet Collar",
+	"tooltip.zacs_immortal_pet_collar.put_on": "Right-click your pet to put it on",
+	"tooltip.zacs_immortal_pet_collar.take_off": "Sneak + right-click with shears to take it off",
+	"message.zacs_immortal_pet_collar.put_on": "%s is wearing the collar and can't die",
+	"message.zacs_immortal_pet_collar.take_off": "%s is no longer protected",
+	"message.zacs_immortal_pet_collar.already_on": "%s is already wearing a collar",
+	"message.zacs_immortal_pet_collar.not_tamed": "Tame the %s first",
+	"message.zacs_immortal_pet_collar.not_yours": "%s isn't your pet",
+	"message.zacs_immortal_pet_collar.weak": "%s is badly hurt and needs healing"
+}
