@@ -63,7 +63,8 @@ public class PetCollarClientGameTests implements FabricClientGameTest {
 			});
 			context.takeScreenshot("petcollar_3_weak");
 
-			context.setScreen(() -> new InventoryScreen(context.computeOnClient(client -> client.player)));
+			var player = context.computeOnClient(client -> client.player); // on 26.1 the screen is built on the client thread
+			context.setScreen(() -> new InventoryScreen(player));
 			context.waitTicks(5);
 			context.takeScreenshot("petcollar_4_inventory");
 			context.setScreen(() -> null);
