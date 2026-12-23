@@ -1,0 +1,5 @@
+total 68
+drwxr-xr-x  2 runner runner  4096 Dec 23 15:10 .
+drwxr-xr-x 11 runner runner  4096 Dec 23 15:10 ..
+-rw-r--r--  1 runner runner 22344 Dec 23 15:10 immortal-pet-collar-1.0.0+26.3-sources.jar
+-rw-r--r--  1 runner runner 33013 Dec 23 15:10 immortal-pet-collar-1.0.0+26.3.jar
