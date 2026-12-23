@@ -1,0 +1,7 @@
+net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext
+net.fabricmc.fabric.api.client.gametest.v1.context.TestClientLevelContext
+net.fabricmc.fabric.api.client.gametest.v1.context.TestClientWorldContext
+net.fabricmc.fabric.api.client.gametest.v1.context.TestServerConnection
+net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext
+net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext
+net.minecraft.client.gui.Gui
