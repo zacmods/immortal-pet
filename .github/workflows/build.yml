@@ -1,6 +1,6 @@
 # Builds the mod on every push (or manually from the Actions tab).
 # The finished jar is attached to the run as the "immortal-pet-collar-jar" artifact.
-# A short report (compile errors, if any) is also pushed to the "ci/build" branch.
+# A short report (compile errors, if any) is also pushed to the "ci/build" branch ("ci/build-<branch>" for other branches).
 
 name: build
 on: [push, workflow_dispatch]
@@ -79,10 +79,11 @@ jobs:
           ls -la build/libs > out/libs.txt 2>&1 || true
           cd out
           git init -q
-          git checkout -q -b ci/build
+          S="$([ "$GITHUB_REF_NAME" = main ] || echo "-${GITHUB_REF_NAME//\//-}")"
+          git checkout -q -b "ci/build$S"
           git add .
           git -c user.name="ZacMods" -c user.email="zacmods@users.noreply.github.com" commit -qm "build report for $GITHUB_SHA"
-          git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci/build
+          git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "ci/build$S"
       - name: capture build artifacts
         if: steps.build.outcome == 'success'
         uses: actions/upload-artifact@v7

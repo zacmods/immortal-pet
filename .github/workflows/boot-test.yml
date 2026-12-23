@@ -1,7 +1,7 @@
 # Starts the mod in a real dedicated server and a real client (on a virtual display) and fails if
 # either one crashes or reports a mixin or data error for this mod. A successful compile can't catch
 # those: mixins name their target methods as text, and data files are only read when the game starts.
-# Each job pushes a short report to the ci/server or ci/client branch.
+# Each job pushes a short report to the ci/server or ci/client branch (ci/server-<branch> etc. for other branches).
 
 on:
   push:
@@ -59,9 +59,9 @@ jobs:
           } > out/server.txt
           tail -150 server.log > out/server-tail.txt 2>/dev/null || true
           cp compile.log out/ 2>/dev/null || true
-          cd out && git init -q && git checkout -q -b ci/server && git add . \
+          cd out && S="$([ "$GITHUB_REF_NAME" = main ] || echo "-${GITHUB_REF_NAME//\//-}")" && git init -q && git checkout -q -b "ci/server$S" && git add . \
             && git -c user.name="ZacMods" -c user.email="zacmods@users.noreply.github.com" commit -qm "server boot report for $GITHUB_SHA" \
-            && git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci/server
+            && git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "ci/server$S"
       - name: Fail if the server did not boot cleanly
         if: steps.boot.outcome != 'success'
         run: exit 1
@@ -118,9 +118,9 @@ jobs:
             grep -E '/(ERROR|WARN)\]|Exception|Caused by|Mixin|at net\.|at com\.zacmods|zacs_immortal_pet_collar' client.log | head -300 || true
           } > out/client.txt
           tail -150 client.log > out/client-tail.txt 2>/dev/null || true
-          cd out && git init -q && git checkout -q -b ci/client && git add . \
+          cd out && S="$([ "$GITHUB_REF_NAME" = main ] || echo "-${GITHUB_REF_NAME//\//-}")" && git init -q && git checkout -q -b "ci/client$S" && git add . \
             && git -c user.name="ZacMods" -c user.email="zacmods@users.noreply.github.com" commit -qm "client boot report for $GITHUB_SHA" \
-            && git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci/client
+            && git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "ci/client$S"
       - name: Fail if the client did not boot cleanly
         if: steps.boot.outcome != 'success'
         run: exit 1
@@ -158,6 +158,6 @@ jobs:
           grep -E '/(ERROR|WARN)\]|Exception|Caused by|AssertionError|at com\.zacmods|zacs_immortal_pet_collar' clienttest.log | grep -vE 'narrator|flite|Realms|SignedJWT|OpenAL|SoundSystem' | head -150 >> out/result.txt || true
           tail -80 clienttest.log > out/clienttest-tail.txt || true
           find . -path ./out -prune -o -name '*.png' -path '*screenshots*' -newer build.gradle -print -exec cp {} out/ \; || true
-          cd out && git init -q && git checkout -q -b ci/screens && git add . \
+          cd out && S="$([ "$GITHUB_REF_NAME" = main ] || echo "-${GITHUB_REF_NAME//\//-}")" && git init -q && git checkout -q -b "ci/screens$S" && git add . \
             && git -c user.name="ZacMods" -c user.email="zacmods@users.noreply.github.com" commit -qm "client screenshots for $GITHUB_SHA" \
-            && git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci/screens
+            && git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "ci/screens$S"
