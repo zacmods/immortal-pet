@@ -1,2 +1,0 @@
-net.minecraft.world.entity.player.Player drop
-net.minecraft.server.level.ServerPlayer drop

@@ -7,7 +7,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Prediction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
@@ -85,7 +84,7 @@ public final class CollarUse {
 
 		// Checked first because adding to a full inventory in creative mode silently deletes the item.
 		if (player.getInventory().getFreeSlot() < 0 || !player.getInventory().add(collar)) {
-			player.drop(collar, false, Prediction.SERVER_ONLY);
+			player.drop(collar, false, false); // not counted as the player throwing it
 		}
 
 		return InteractionResult.SUCCESS;
