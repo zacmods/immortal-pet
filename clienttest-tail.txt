@@ -1,0 +1,80 @@
+[15:15:23] [Render thread/INFO] (Minecraft) Resizing Chunk Sections UBO, capacity limit of 2 reached during a single frame. New capacity will be 8.
+[15:15:24] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@1fd66e69
+[15:15:24] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@1fd66e69
+[15:15:24] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@1fd66e69
+[15:15:24] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@1fd66e69
+[15:15:24] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@1fd66e69
+[15:15:24] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@1fd66e69
+[15:15:24] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: net.minecraft.client.gui.screens.LevelLoadingScreen@1fd66e69
+[15:15:24] [Render thread/INFO] (fabric-client-gametest-api-v1) World loading finished: ClientLevel screen: null
+[15:15:24] [Render thread/INFO] (Minecraft) Resizing Chunk Sections UBO, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[15:15:24] [Render thread/INFO] (Minecraft) Resizing Chunk Sections UBO, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[15:15:25] [Render thread/INFO] (Minecraft) Resizing Chunk Sections UBO, capacity limit of 32 reached during a single frame. New capacity will be 64.
+[15:15:26] [Server thread/INFO] (Minecraft) Set minecraft:overworld to time marker minecraft:noon
+[15:15:26] [Server thread/INFO] (Minecraft) Player0 has made the advancement [Best Friends Forever]
+[15:15:26] [Server thread/INFO] (Minecraft) Replaced a slot on Player0 with [Pet Collar]
+[15:15:26] [Render thread/INFO] (Minecraft) [System] [CHAT] Player0 has made the advancement [Best Friends Forever]
+[15:15:26] [Render thread/INFO] (Minecraft) Loaded 8 advancements
+[15:15:27] [Render thread/INFO] (Minecraft) Resizing Chunk Sections UBO, capacity limit of 64 reached during a single frame. New capacity will be 128.
+[15:15:28] [Server thread/INFO] (Minecraft) Killed Wolf
+[15:15:32] [Server thread/INFO] (Minecraft) Summoned new Wolf
+[15:15:32] [Server thread/INFO] (Minecraft) Summoned new Wolf
+[15:15:32] [Server thread/INFO] (Minecraft) Summoned new Wolf
+[15:15:32] [Server thread/INFO] (Minecraft) Summoned new Wolf
+[15:15:32] [Server thread/INFO] (Minecraft) Summoned new Wolf
+[15:15:32] [Server thread/INFO] (Minecraft) Teleported Player0 to 200.500000, -60.000000, 190.500000
+[15:15:34] [Server thread/INFO] (Minecraft) Summoned new Cat
+[15:15:34] [Server thread/INFO] (Minecraft) Summoned new Cat
+[15:15:34] [Server thread/INFO] (Minecraft) Summoned new Cat
+[15:15:34] [Server thread/INFO] (Minecraft) Summoned new Cat
+[15:15:34] [Server thread/INFO] (Minecraft) Summoned new Cat
+[15:15:34] [Server thread/INFO] (Minecraft) Teleported Player0 to 260.500000, -60.000000, 192.000000
+[15:15:37] [Server thread/INFO] (Minecraft) Summoned new Horse
+[15:15:37] [Server thread/INFO] (Minecraft) Summoned new Horse
+[15:15:37] [Server thread/INFO] (Minecraft) Summoned new Donkey
+[15:15:37] [Server thread/INFO] (Minecraft) Summoned new Mule
+[15:15:37] [Server thread/INFO] (Minecraft) Teleported Player0 to 320.500000, -60.000000, 188.100000
+[15:15:39] [Server thread/INFO] (Minecraft) Summoned new Llama
+[15:15:39] [Server thread/INFO] (Minecraft) Summoned new Llama
+[15:15:39] [Server thread/INFO] (Minecraft) Summoned new Trader Llama
+[15:15:39] [Server thread/INFO] (Minecraft) Teleported Player0 to 380.500000, -60.000000, 191.900000
+[15:15:41] [Server thread/INFO] (Minecraft) Summoned new Parrot
+[15:15:41] [Server thread/INFO] (Minecraft) Summoned new Parrot
+[15:15:41] [Server thread/INFO] (Minecraft) Summoned new Parrot
+[15:15:41] [Server thread/INFO] (Minecraft) Summoned new Parrot
+[15:15:41] [Server thread/INFO] (Minecraft) Summoned new Parrot
+[15:15:41] [Server thread/INFO] (Minecraft) Teleported Player0 to 500.500000, -60.000000, 194.000000
+[15:15:42] [Server thread/INFO] (Minecraft) Summoned new Wolf
+[15:15:42] [Server thread/INFO] (Minecraft) Summoned new Horse
+[15:15:42] [Server thread/INFO] (Minecraft) Summoned new Llama
+[15:15:42] [Server thread/INFO] (Minecraft) Teleported Player0 to 560.500000, -60.000000, 191.300000
+[15:15:46] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[15:15:46] [Server thread/INFO] (Minecraft) Summoned new Wolf
+[15:15:46] [Server thread/INFO] (Minecraft) Summoned new Cat
+[15:15:46] [Server thread/INFO] (Minecraft) Summoned new Horse
+[15:15:46] [Server thread/INFO] (Minecraft) Summoned new Donkey
+[15:15:46] [Server thread/INFO] (Minecraft) Summoned new Mule
+[15:15:46] [Server thread/INFO] (Minecraft) Summoned new Llama
+[15:15:46] [Server thread/INFO] (Minecraft) Teleported Player0 to 440.500000, -60.000000, 189.500000
+[15:15:47] [Server thread/INFO] (Minecraft) Player0 lost connection: Disconnected
+[15:15:47] [Server thread/INFO] (Minecraft) Player0 left the game
+[15:15:47] [Server thread/INFO] (Minecraft) Stopping singleplayer server as player logged out
+[15:15:48] [Server thread/INFO] (Minecraft) Stopping server
+[15:15:48] [Server thread/INFO] (Minecraft) Saving players
+[15:15:48] [Server thread/INFO] (Minecraft) Saving worlds
+[15:15:48] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[15:15:49] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[15:15:49] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[15:15:49] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (world): All chunks are saved
+[15:15:49] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[15:15:49] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[15:15:49] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+[15:15:49] [Render thread/ERROR] (Minecraft) ########## GL ERROR ##########
+[15:15:49] [Render thread/ERROR] (Minecraft) @ Render
+[15:15:49] [Render thread/ERROR] (Minecraft) 65547: X11: Standard cursor shape unavailable
+[15:15:49] [Render thread/INFO] (Minecraft) Stopping!
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/shots-1798038886813.json
+
+BUILD SUCCESSFUL in 1m 7s
+12 actionable tasks: 11 executed, 1 up-to-date
+Configuration cache entry stored.
