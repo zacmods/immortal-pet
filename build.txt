@@ -1,0 +1,15 @@
+commit b488767d274de15f5997eb31a352557a1af2472c on mc/26.2: build success
+---- game tests ----
+> Task :deleteGameTestRunDir UP-TO-DATE
+> Task :acceptGameTestEula
+> Task :processGametestResources
+> Task :compileGametestJava
+> Task :gametestClasses
+> Task :runGameTest
+	- fabric-gametest-api-v1 4.0.24+4a7fa0819e
+	- zacs_immortal_pet_collar_test 1.0.0
+[15:10:47] [main/INFO] (FabricGameTestRunner) Starting test server
+[15:10:50] [Server thread/INFO] (Minecraft) Started game test server
+[15:10:52] [Server thread/INFO] (Minecraft) ========= 8 GAME TESTS COMPLETE IN 2.218 s ======================
+[15:10:52] [Server thread/INFO] (Minecraft) All 8 required tests passed :)
+[15:10:54] [Server thread/INFO] (Minecraft) Game test server shutting down
