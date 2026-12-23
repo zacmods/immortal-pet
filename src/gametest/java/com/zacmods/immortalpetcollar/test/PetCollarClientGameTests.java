@@ -24,19 +24,19 @@ public class PetCollarClientGameTests implements FabricClientGameTest {
 	public void runTest(ClientGameTestContext context) {
 		try (TestSingleplayerContext world = context.worldBuilder()
 				.adjustSettings(creator -> creator.setGameMode(WorldCreationUiState.SelectedGameMode.SURVIVAL)).create()) {
-			world.getConnection().waitForChunksRender();
+			world.getClientLevel().waitForChunksRender();
 			world.getServer().runCommand("time set noon");
 			BlockPos spot = context.computeOnClient(client -> BlockPos.containing(client.player.position()).south(2));
 			world.getServer().runOnServer(server -> {
-				ServerLevel level = world.getConnection().getServerLevel();
+				ServerLevel level = server.overworld();
 				dog = EntityType.WOLF.create(level, EntitySpawnReason.COMMAND);
 				dog.snapTo(spot.getX() + 0.5, spot.getY(), spot.getZ() + 0.5, 180.0F, 0.0F);
 				dog.setNoAi(true);
 				level.addFreshEntity(dog);
-				dog.tame(world.getConnection().getServerPlayer());
+				dog.tame(server.getPlayerList().getPlayers().getFirst());
 			});
 			world.getServer().runCommand("item replace entity @a weapon.mainhand with zacs_immortal_pet_collar:pet_collar 2");
-			world.getConnection().waitForClientboundEntityUpdates(EntityType.WOLF);
+			context.waitFor(client -> client.level != null && client.level.getEntity(dog.getId()) != null); // the dog has reached the client
 			context.getInput().lookAt(spot);
 			context.waitTicks(20);
 			context.takeScreenshot("petcollar_1_before");
@@ -77,7 +77,7 @@ public class PetCollarClientGameTests implements FabricClientGameTest {
 		String tame = "Tame:1b,Owner:[I;" + id[0] + "," + id[1] + "," + id[2] + "," + id[3] + "]";
 		context.getInput().resizeWindow(1920, 1080);
 		context.runOnClient(client -> {
-			client.gui.hud.toggle();
+			client.options.hideGui = true;
 			client.options.fov().set(30);
 		});
 
@@ -106,7 +106,7 @@ public class PetCollarClientGameTests implements FabricClientGameTest {
 
 		double back = 1.5 + count * gap;
 		world.getServer().runCommand("execute as @p at @s run tp @s " + x + " ~ " + (200 - back) + " 0 5");
-		world.getConnection().waitForChunksRender();
+		world.getClientLevel().waitForChunksRender();
 		context.waitTicks(30);
 		context.takeScreenshot("petcollar_show_" + name);
 	}
