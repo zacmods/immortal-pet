@@ -3,7 +3,7 @@
 	"criteria": {
 		"has_the_recipe": {
 			"conditions": {
-				"recipes": "zacs_immortal_pet_collar:pet_collar"
+				"recipe": "zacs_immortal_pet_collar:pet_collar"
 			},
 			"trigger": "minecraft:recipe_unlocked"
 		},
