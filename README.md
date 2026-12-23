@@ -1,6 +1,6 @@
 # Immortal Pet Collar
 
-By **ZacMods**. A Fabric mod for **Minecraft 26.4** that adds a collar your pet can't die in.
+By **ZacMods**. A Fabric mod for **Minecraft 26.3** that adds a collar your pet can't die in.
 
 **Recipe:** 5 leather in a helmet shape, with a golden apple in the bottom middle slot.
 
