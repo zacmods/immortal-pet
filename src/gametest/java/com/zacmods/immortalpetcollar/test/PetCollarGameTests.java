@@ -11,7 +11,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.wolf.Wolf;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -52,7 +52,7 @@ public class PetCollarGameTests {
 
 	@GameTest(structure = ARENA)
 	public void onlyTheOwnerCanPutItOn(GameTestHelper helper) {
-		Wolf dog = helper.spawnWithNoFreeWill(EntityTypes.WOLF, DOG);
+		Wolf dog = helper.spawnWithNoFreeWill(EntityType.WOLF, DOG);
 		ServerPlayer owner = playerWithCollar(helper);
 		ServerPlayer stranger = playerWithCollar(helper);
 		click(owner, dog);
@@ -69,7 +69,7 @@ public class PetCollarGameTests {
 
 	@GameTest(structure = ARENA)
 	public void shearsTakeItOff(GameTestHelper helper) {
-		Wolf dog = helper.spawnWithNoFreeWill(EntityTypes.WOLF, DOG);
+		Wolf dog = helper.spawnWithNoFreeWill(EntityType.WOLF, DOG);
 		ServerPlayer owner = playerWithCollar(helper);
 		dog.tame(owner);
 		click(owner, dog);
@@ -93,8 +93,8 @@ public class PetCollarGameTests {
 	@GameTest(structure = ARENA)
 	public void damageIsHalved(GameTestHelper helper) {
 		ServerLevel level = helper.getLevel();
-		Wolf plain = helper.spawnWithNoFreeWill(EntityTypes.WOLF, DOG);
-		Wolf collared = helper.spawnWithNoFreeWill(EntityTypes.WOLF, new BlockPos(5, 1, 2));
+		Wolf plain = helper.spawnWithNoFreeWill(EntityType.WOLF, DOG);
+		Wolf collared = helper.spawnWithNoFreeWill(EntityType.WOLF, new BlockPos(5, 1, 2));
 		ServerPlayer owner = playerWithCollar(helper);
 		plain.tame(owner);
 		collared.tame(owner);
@@ -112,7 +112,7 @@ public class PetCollarGameTests {
 	@GameTest(structure = ARENA)
 	public void nothingKillsIt(GameTestHelper helper) {
 		ServerLevel level = helper.getLevel();
-		Wolf dog = helper.spawnWithNoFreeWill(EntityTypes.WOLF, DOG);
+		Wolf dog = helper.spawnWithNoFreeWill(EntityType.WOLF, DOG);
 		ServerPlayer owner = playerWithCollar(helper);
 		dog.tame(owner);
 		click(owner, dog);
@@ -127,7 +127,7 @@ public class PetCollarGameTests {
 
 	@GameTest(structure = ARENA, maxTicks = 300)
 	public void hurtPetComesToItsOwnerAndLiesDown(GameTestHelper helper) {
-		Wolf dog = helper.spawn(EntityTypes.WOLF, DOG);
+		Wolf dog = helper.spawn(EntityType.WOLF, DOG);
 		ServerPlayer owner = playerWithCollar(helper);
 		dog.tame(owner);
 		click(owner, dog);
@@ -140,7 +140,7 @@ public class PetCollarGameTests {
 
 	@GameTest(structure = ARENA, maxTicks = 400)
 	public void healedPetGetsUpAgain(GameTestHelper helper) {
-		Wolf dog = helper.spawn(EntityTypes.WOLF, new BlockPos(7, 1, 7));
+		Wolf dog = helper.spawn(EntityType.WOLF, new BlockPos(7, 1, 7));
 		ServerPlayer owner = playerWithCollar(helper);
 		dog.tame(owner);
 		click(owner, dog);
@@ -158,7 +158,7 @@ public class PetCollarGameTests {
 	@GameTest(structure = ARENA)
 	public void petIsRescuedFromTheVoid(GameTestHelper helper) {
 		ServerLevel level = helper.getLevel();
-		Wolf dog = helper.spawnWithNoFreeWill(EntityTypes.WOLF, DOG);
+		Wolf dog = helper.spawnWithNoFreeWill(EntityType.WOLF, DOG);
 		ServerPlayer owner = playerWithCollar(helper);
 		owner.setOnGround(true);
 		dog.tame(owner);

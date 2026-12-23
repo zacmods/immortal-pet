@@ -7,7 +7,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntitySpawnReason;
-import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.wolf.Wolf;
 
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
@@ -29,14 +29,14 @@ public class PetCollarClientGameTests implements FabricClientGameTest {
 			BlockPos spot = context.computeOnClient(client -> BlockPos.containing(client.player.position()).south(2));
 			world.getServer().runOnServer(server -> {
 				ServerLevel level = world.getConnection().getServerLevel();
-				dog = EntityTypes.WOLF.create(level, EntitySpawnReason.COMMAND);
+				dog = EntityType.WOLF.create(level, EntitySpawnReason.COMMAND);
 				dog.snapTo(spot.getX() + 0.5, spot.getY(), spot.getZ() + 0.5, 180.0F, 0.0F);
 				dog.setNoAi(true);
 				level.addFreshEntity(dog);
 				dog.tame(world.getConnection().getServerPlayer());
 			});
 			world.getServer().runCommand("item replace entity @a weapon.mainhand with zacs_immortal_pet_collar:pet_collar 2");
-			world.getConnection().waitForClientboundEntityUpdates(EntityTypes.WOLF);
+			world.getConnection().waitForClientboundEntityUpdates(EntityType.WOLF);
 			context.getInput().lookAt(spot);
 			context.waitTicks(20);
 			context.takeScreenshot("petcollar_1_before");

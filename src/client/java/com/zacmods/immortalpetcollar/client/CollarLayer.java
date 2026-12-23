@@ -17,7 +17,6 @@ import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityTypes;
 
 import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback;
 import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
@@ -35,16 +34,16 @@ public class CollarLayer<S extends LivingEntityRenderState, M extends EntityMode
 
 	/** Which picture fits which animal. Animals that aren't listed are protected, but show no collar. */
 	private static final Map<EntityType<?>, String> TEXTURES = Map.of(
-			EntityTypes.WOLF, "wolf",
-			EntityTypes.CAT, "cat",
-			EntityTypes.PARROT, "parrot",
-			EntityTypes.HORSE, "horse",
-			EntityTypes.SKELETON_HORSE, "horse",
-			EntityTypes.ZOMBIE_HORSE, "horse",
-			EntityTypes.DONKEY, "donkey",
-			EntityTypes.MULE, "donkey",
-			EntityTypes.LLAMA, "llama",
-			EntityTypes.TRADER_LLAMA, "llama");
+			EntityType.WOLF, "wolf",
+			EntityType.CAT, "cat",
+			EntityType.PARROT, "parrot",
+			EntityType.HORSE, "horse",
+			EntityType.SKELETON_HORSE, "horse",
+			EntityType.ZOMBIE_HORSE, "horse",
+			EntityType.DONKEY, "donkey",
+			EntityType.MULE, "donkey",
+			EntityType.LLAMA, "llama",
+			EntityType.TRADER_LLAMA, "llama");
 
 	private static final int NO_TINT = -1;
 	/** Vanilla's collars are drawn at 1. */
