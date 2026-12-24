@@ -3,3 +3,10 @@ net.minecraft.world.entity.TamableAnimal
 net.minecraftforge.event.TickEvent$ServerTickEvent
 net.minecraftforge.client.event.EntityRenderersEvent$AddLayers
 net.neoforged.neoforge.attachment.AttachmentType$Builder
+net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext
+net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext
+net.fabricmc.fabric.api.client.gametest.v1.world.TestWorldBuilder
+net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext
+net.fabricmc.fabric.api.client.gametest.v1.context.TestClientWorldContext
+net.fabricmc.fabric.api.client.gametest.v1.TestInput
+net.minecraft.client.gui.screens.worldselection.WorldOpenFlows

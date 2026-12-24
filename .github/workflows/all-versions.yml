@@ -1,6 +1,6 @@
 # Builds the Fabric, NeoForge and Forge versions for every supported Minecraft version (33 jars), then starts
-# each one in a real dedicated server and a real client (on a virtual display) and fails if either crashes or
-# reports a mixin or data error for this mod.
+# each one in a real server installed the way players do it, and in a development server and client (on a
+# virtual display). Fails if any of them crashes or reports a mixin or data error for this mod.
 # Each jar is attached to the run as an artifact named immortal-pet-collar-<loader>-<minecraft version>.
 # A short report for all of them is pushed to the ci/loaders branch.
 # Commits with [build only] in the message skip this; compile-all.yml just compiles them (much quicker).
@@ -76,6 +76,12 @@ jobs:
             done < ci/probe-loaders.txt
           fi
 
+      - name: Start a real server with the finished jar
+        id: real
+        if: steps.build.outcome == 'success' && !contains(github.event.head_commit.message, '[build only]')
+        continue-on-error: true
+        run: bash ci/real-server.sh "$LOADER" "$MC" "$(ls "$LOADER"/build/libs/*[0-9].jar | head -1)"
+
       - name: Boot a dedicated server
         id: server
         if: steps.build.outcome == 'success' && !contains(github.event.head_commit.message, '[build only]')
@@ -128,16 +134,17 @@ jobs:
         if: always()
         run: |
           {
-            echo "$LOADER $MC on commit $GITHUB_SHA: build ${{ steps.build.outcome }}, server ${{ steps.server.outcome }}, client ${{ steps.client.outcome }}"
+            echo "$LOADER $MC on commit $GITHUB_SHA: build ${{ steps.build.outcome }}, real server ${{ steps.real.outcome }}, dev server ${{ steps.server.outcome }}, dev client ${{ steps.client.outcome }}"
             echo "---- build ----"
             grep -E "error:|warning: \[|What went wrong|FAILURE|Could not" -A4 build.log | head -400 || true
-            for log in server client; do
+            for log in real-server server client; do
               [ -f $log.log ] || continue
               echo "---- $log ----"
               grep -E '/(ERROR|WARN)\]|\[(ERROR|WARN)\]|Exception|Caused by|Mixin|at net\.|at com\.zacmods|zacs_immortal_pet_collar' $log.log | grep -vE 'Could not find a valid server icon|You are running in offline mode|narrator|flite|Realms|OpenAL|SoundSystem' | head -200 || true
             done
           } > "out/$LOADER-$MC.txt"
           tail -150 build.log > "out/$LOADER-$MC-build-tail.txt" 2>/dev/null || true
+          [ -f real-server.log ] && tail -120 real-server.log > "out/$LOADER-$MC-real-server-tail.txt"
           [ -f server.log ] && tail -120 server.log > "out/$LOADER-$MC-server-tail.txt"
           [ -f client.log ] && tail -120 client.log > "out/$LOADER-$MC-client-tail.txt"
           [ -s out/probe.txt ] && mv out/probe.txt "out/$LOADER-$MC-probe.txt" || rm -f out/probe.txt
@@ -153,7 +160,7 @@ jobs:
           name: immortal-pet-collar-${{ matrix.loader }}-${{ matrix.mc }}
           path: ${{ matrix.loader }}/build/libs/*[0-9].jar
       - name: Fail if anything failed
-        if: steps.build.outcome != 'success' || steps.server.outcome == 'failure' || steps.client.outcome == 'failure'
+        if: steps.build.outcome != 'success' || steps.real.outcome == 'failure' || steps.server.outcome == 'failure' || steps.client.outcome == 'failure'
         run: exit 1
 
   report:
@@ -170,7 +177,7 @@ jobs:
         run: |
           cd out
           for loader in fabric neoforge forge; do
-            for f in $(ls $loader-*.txt 2>/dev/null | grep -vE -- '-(build-tail|server-tail|client-tail|libs|probe)\.txt$' | sort -V); do head -1 "$f"; done
+            for f in $(ls $loader-*.txt 2>/dev/null | grep -vE -- '-(build-tail|real-server-tail|server-tail|client-tail|libs|probe)\.txt$' | sort -V); do head -1 "$f"; done
           done > summary.txt
           cat summary.txt
           git init -q && git checkout -q -b ci/loaders && git add . \
