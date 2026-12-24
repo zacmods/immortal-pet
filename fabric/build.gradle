@@ -1,0 +1,72 @@
+// The Fabric version of Immortal Pet Collar, for every Minecraft version. Build it from the repository's main
+// folder with:
+//   ./gradlew -p fabric build -Pmc=1.21.1        (or any other version that has a file in versions/)
+// The jar ends up in fabric/build/libs. The Minecraft and Fabric API versions for each one are in versions/.
+// The game code is shared with the NeoForge and Forge versions (../shared); ../gradle/layers.gradle explains how
+// each Minecraft version gets its own pieces.
+//
+// Minecraft 26.1 and later aren't obfuscated, so Loom uses them as they are. 1.21.11 and older are, so Loom
+// remaps them with Mojang's names (the ones the code is written in) and turns the jar back at the end.
+
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}" apply false
+	id 'net.fabricmc.fabric-loom-remap' version "${loom_version}" apply false
+}
+
+def mc = providers.gradleProperty('mc').getOrElse('26.4')
+def versionFile = file("versions/${mc}.properties")
+if (!versionFile.exists()) {
+	throw new GradleException("No settings for Minecraft ${mc}: there is no fabric/versions/${mc}.properties")
+}
+def v = new Properties()
+versionFile.withInputStream { v.load(it) }
+def remap = v.remap == 'true'
+
+apply plugin: remap ? 'net.fabricmc.fabric-loom-remap' : 'net.fabricmc.fabric-loom'
+
+version = "${mod_version}+${mc}"
+group = 'com.zacmods'
+base.archivesName = 'immortal-pet-collar-fabric'
+
+ext.mc = mc
+ext.loaderLayers = v.layers
+apply from: '../gradle/layers.gradle'
+
+dependencies {
+	minecraft "com.mojang:minecraft:${v.minecraft_version}"
+
+	if (remap) {
+		mappings loom.officialMojangMappings()
+		modImplementation "net.fabricmc:fabric-loader:${loader_version}"
+		modImplementation "net.fabricmc.fabric-api:fabric-api:${v.fabric_api_version}"
+	} else {
+		implementation "net.fabricmc:fabric-loader:${loader_version}"
+		implementation "net.fabricmc.fabric-api:fabric-api:${v.fabric_api_version}"
+	}
+}
+
+processResources {
+	def replaceProperties = [
+			version  : project.version.toString(),
+			minecraft: v.minecraft_range,
+			java     : project.ext.javaVersion.toString(),
+	]
+	inputs.properties replaceProperties
+	filesMatching('fabric.mod.json') {
+		expand replaceProperties
+	}
+}
+
+jar {
+	from('../LICENSE') {
+		rename { "LICENSE_immortal-pet-collar" }
+	}
+}
+
+// Used by the build workflow to look up Minecraft and Fabric API signatures (javap) for development.
+def probeClasspath = sourceSets.main.compileClasspath
+tasks.register('printClasspath') {
+	doLast {
+		println probeClasspath.asPath
+	}
+}

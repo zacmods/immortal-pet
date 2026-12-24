@@ -1,6 +1,8 @@
 package com.zacmods.immortalpetcollar;
 
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.ai.goal.GoalSelector;
 import net.minecraft.world.item.Item;
 
 import com.zacmods.immortalpetcollar.forge.CollarSync;
@@ -17,7 +19,7 @@ public final class Platform {
 	}
 
 	public static boolean isCollared(Entity entity) {
-		return entity.getPersistentData().getBooleanOr(KEY, false);
+		return Compat.getBoolean(entity.getPersistentData(), KEY);
 	}
 
 	public static void setCollared(Entity entity, boolean collared) {
@@ -39,5 +41,10 @@ public final class Platform {
 
 	public static Item collar() {
 		return PetCollarForge.COLLAR.get();
+	}
+
+	/** Forge makes the field public. */
+	public static GoalSelector goalSelector(Mob mob) {
+		return mob.goalSelector;
 	}
 }

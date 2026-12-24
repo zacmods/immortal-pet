@@ -1,8 +1,8 @@
 // The NeoForge version of Immortal Pet Collar. Build it from the repository's main folder with:
-//   ./gradlew -p neoforge build -Pmc=26.4        (or 26.1, 26.2, 26.3)
+//   ./gradlew -p neoforge build -Pmc=26.4        (or any other version that has a file in versions/)
 // The jar ends up in neoforge/build/libs. The NeoForge and Minecraft versions for each one are in versions/.
-// The game code is shared with the Forge version (../shared); the pictures, recipe and text come from the
-// Fabric version (../src/main/resources), so there is only one copy of each.
+// The game code is shared with the Fabric and Forge versions (../shared); ../gradle/layers.gradle explains how
+// each Minecraft version gets its own pieces.
 
 plugins {
 	id 'java-library'
@@ -21,19 +21,9 @@ version = "${mod_version}+${mc}"
 group = 'com.zacmods'
 base.archivesName = 'immortal-pet-collar-neoforge'
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(25)
-
-sourceSets.main {
-	java {
-		srcDir '../shared/src/main/java'
-		srcDir "../shared/versions/${mc}/java"
-	}
-	resources {
-		srcDir '../shared/src/main/resources'
-		// Data files that are written differently for this Minecraft version. They replace the Fabric copies.
-		srcDir "../shared/versions/${mc}/resources"
-	}
-}
+ext.mc = mc
+ext.loaderLayers = v.layers
+apply from: '../gradle/layers.gradle'
 
 neoForge {
 	version = v.neo_version
@@ -71,23 +61,10 @@ def generateModMetadata = tasks.register('generateModMetadata', ProcessResources
 sourceSets.main.resources.srcDir generateModMetadata
 neoForge.ideSyncTask generateModMetadata
 
-processResources {
-	// Pictures, recipe and text from the Fabric version, unless this Minecraft version has its own copy.
-	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
-	from('../src/main/resources') {
-		include 'assets/**', 'data/**'
-	}
-}
-
 jar {
 	from('../LICENSE') {
 		rename { "LICENSE_immortal-pet-collar" }
 	}
-}
-
-tasks.withType(JavaCompile).configureEach {
-	options.encoding = 'UTF-8'
-	options.release = 25
 }
 
 // Used by the build workflow to look up Minecraft and NeoForge signatures (javap) for development.

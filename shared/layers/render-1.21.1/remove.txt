@@ -1,0 +1,4 @@
+# Minecraft 1.21.1 has no render states, so the collar layer looks at the animal itself and these aren't needed.
+java/com/zacmods/immortalpetcollar/client/CollaredRenderState.java
+java/com/zacmods/immortalpetcollar/mixin/client/LivingEntityRenderStateMixin.java
+java/com/zacmods/immortalpetcollar/mixin/client/LivingEntityRendererMixin.java

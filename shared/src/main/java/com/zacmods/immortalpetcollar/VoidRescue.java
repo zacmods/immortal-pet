@@ -2,6 +2,7 @@ package com.zacmods.immortalpetcollar;
 
 import java.util.LinkedHashSet;
 import java.util.Set;
+import java.util.UUID;
 
 import org.jspecify.annotations.Nullable;
 
@@ -13,7 +14,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.entity.TamableAnimal;
-import net.minecraft.world.level.portal.TeleportTransition;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -65,7 +65,7 @@ public final class VoidRescue {
 			return;
 		}
 
-		Entity moved = pet.teleport(new TeleportTransition(level, owner.position(), Vec3.ZERO, pet.getYRot(), pet.getXRot(), TeleportTransition.DO_NOTHING));
+		Entity moved = Compat.teleport(pet, level, owner.position());
 
 		if (moved != null) {
 			moved.resetFallDistance();
@@ -78,11 +78,13 @@ public final class VoidRescue {
 	}
 
 	private static @Nullable LivingEntity findOwner(MinecraftServer server, LivingEntity pet) {
-		if (!(pet instanceof OwnableEntity ownable) || ownable.getOwnerReference() == null) {
+		UUID ownerId = pet instanceof OwnableEntity ownable ? Compat.ownerId(ownable) : null;
+
+		if (ownerId == null) {
 			return null;
 		}
 
-		LivingEntity nearby = ownable.getOwner();
-		return nearby != null ? nearby : server.getPlayerList().getPlayer(ownable.getOwnerReference().getUUID());
+		LivingEntity nearby = ((OwnableEntity) pet).getOwner();
+		return nearby != null ? nearby : server.getPlayerList().getPlayer(ownerId);
 	}
 }

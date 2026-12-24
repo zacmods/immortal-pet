@@ -1,0 +1,124 @@
+// Puts together the game code and data files for one loader and one Minecraft version.
+// Applied by fabric/, neoforge/ and forge/build.gradle after they set ext.mc and ext.loaderLayers.
+//
+// Code and files come in layers. Each layer can replace a file from the layers below it, or remove one
+// (by listing its path in the layer's remove.txt). From the bottom:
+//
+//   ../src/main/resources (assets and data only)   pictures, recipe and text of the Fabric 26.4 version
+//   ../shared/src/main                             game code shared by all loaders, written for the newest Minecraft
+//   ../shared/layers/<name>                        older ways of doing things, listed in shared/versions/<mc>.properties
+//   ../shared/versions/<mc>                        anything only this Minecraft version needs
+//   src/main                                       the loader's own code (Platform and the mod's starting point)
+//   layers/<name>                                  the loader's older ways, listed in versions/<mc>.properties
+//
+// shared/versions/<mc>.properties also lists renames: names Mojang changed (such as Identifier, which was
+// ResourceLocation before 1.21.11). They're applied to all the code, so the shared code only uses the new name.
+
+def mcVersion = project.ext.mc
+def sharedFile = file("../shared/versions/${mcVersion}.properties")
+if (!sharedFile.exists()) {
+	throw new GradleException("No settings for Minecraft ${mcVersion}: there is no shared/versions/${mcVersion}.properties")
+}
+def shared = new Properties()
+sharedFile.withInputStream { shared.load(it) }
+
+def names = { String list -> (list ?: '').split(',')*.trim().findAll { it } }
+def sharedLayers = names(shared.getProperty('layers'))
+def loaderLayers = names(project.ext.loaderLayers)
+
+// Lowest first.
+def layerRoots = [file('../shared/src/main')] +
+		sharedLayers.collect { file("../shared/layers/${it}") } +
+		[file("../shared/versions/${mcVersion}"), file('src/main')] +
+		loaderLayers.collect { file("layers/${it}") }
+
+layerRoots.each { root ->
+	if (root.path.contains('/layers/') && !root.exists()) {
+		throw new GradleException("Layer ${root} is listed for Minecraft ${mcVersion} but doesn't exist")
+	}
+}
+
+/** Paths (relative to java/ or resources/) that a layer adds, so lower layers' copies are left out. */
+def pathsIn = { File dir ->
+	dir.exists() ? fileTree(dir).files.collect { dir.toPath().relativize(it.toPath()).toString().replace('\\', '/') } : []
+}
+def removedBy = { File root ->
+	def list = new File(root, 'remove.txt')
+	list.exists() ? list.readLines()*.trim().findAll { it && !it.startsWith('#') } : []
+}
+
+/** For each layer, what it must not contribute because a higher layer replaces or removes it. */
+def hiddenAbove = { String kind, int index ->
+	def hidden = [] as Set
+	for (int j = index + 1; j < layerRoots.size(); j++) {
+		hidden.addAll(pathsIn(new File(layerRoots[j], kind)))
+		hidden.addAll(removedBy(layerRoots[j]).findAll { it.startsWith("${kind}/") }.collect { it.substring(kind.length() + 1) })
+	}
+	hidden
+}
+
+// Renames: "Old=>New;..." Plain words are matched whole (so Identifier doesn't touch IdentifierHelper).
+def renames = (shared.getProperty('renames') ?: '').split(';')*.trim().findAll { it }.collect { rule ->
+	def (from, to) = rule.split('=>')*.trim()
+	def start = from ==~ /^\w.*/ ? '\\b' : ''
+	def end = from ==~ /.*\w$/ ? '\\b' : ''
+	[java.util.regex.Pattern.compile(start + java.util.regex.Pattern.quote(from) + end), java.util.regex.Matcher.quoteReplacement(to)]
+}
+
+def layeredJava = layout.buildDirectory.dir('layered/java')
+def layeredResources = layout.buildDirectory.dir('layered/resources')
+
+def layerJava = tasks.register('layerJava', Sync) {
+	into layeredJava
+	duplicatesStrategy = DuplicatesStrategy.FAIL
+	inputs.property('renames', shared.getProperty('renames') ?: '')
+	layerRoots.eachWithIndex { root, i ->
+		def hidden = hiddenAbove('java', i)
+		from(new File(root, 'java')) {
+			exclude { hidden.contains(it.relativePath.pathString) }
+		}
+	}
+	if (renames) {
+		filter { String line ->
+			renames.inject(line) { text, rule -> rule[0].matcher(text).replaceAll(rule[1]) }
+		}
+	}
+}
+
+def layerResources = tasks.register('layerResources', Sync) {
+	into layeredResources
+	duplicatesStrategy = DuplicatesStrategy.FAIL
+	def base = file('../src/main/resources')
+	def baseHidden = hiddenAbove('resources', -1)
+	from(base) {
+		include 'assets/**', 'data/**'
+		exclude { baseHidden.contains(it.relativePath.pathString) }
+	}
+	layerRoots.eachWithIndex { root, i ->
+		def hidden = hiddenAbove('resources', i)
+		from(new File(root, 'resources')) {
+			exclude { hidden.contains(it.relativePath.pathString) }
+		}
+	}
+}
+
+sourceSets.main.java.setSrcDirs([layerJava])
+sourceSets.main.resources.setSrcDirs([layerResources])
+
+def javaVersion = (shared.getProperty('java') ?: '25') as int
+project.ext.javaVersion = javaVersion
+java.toolchain.languageVersion = JavaLanguageVersion.of(javaVersion)
+
+tasks.withType(JavaCompile).configureEach {
+	options.encoding = 'UTF-8'
+	options.release = javaVersion
+}
+
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	// Only the @Nullable markers. Minecraft 26.x ships it, older versions don't.
+	compileOnly 'org.jspecify:jspecify:1.0.0'
+}

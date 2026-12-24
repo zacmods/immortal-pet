@@ -1,2 +1,5 @@
 net.minecraft.client.renderer.entity.layers.RenderLayer
 net.minecraft.world.entity.TamableAnimal
+net.minecraftforge.event.TickEvent$ServerTickEvent
+net.minecraftforge.client.event.EntityRenderersEvent$AddLayers
+net.neoforged.neoforge.attachment.AttachmentType$Builder

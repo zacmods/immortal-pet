@@ -1,7 +1,6 @@
 {
 	"pack": {
 		"description": "Immortal Pet Collar resources",
-		"min_format": ${pack_format},
-		"max_format": ${pack_format}
+		${pack_fields}
 	}
 }

@@ -3,6 +3,8 @@ package com.zacmods.immortalpetcollar.forge;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
 
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
@@ -33,7 +35,7 @@ public final class PetCollarForge {
 	private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, PetCollar.MOD_ID);
 
 	public static final RegistryObject<Item> COLLAR = ITEMS.register("pet_collar",
-			() -> new Item(new Item.Properties().stacksTo(16).setId(ITEMS.key("pet_collar"))));
+			() -> PetCollar.newCollar(ResourceKey.create(Registries.ITEM, PetCollar.id("pet_collar"))));
 
 	public PetCollarForge(FMLJavaModLoadingContext context) {
 		ITEMS.register(context.getModBusGroup());

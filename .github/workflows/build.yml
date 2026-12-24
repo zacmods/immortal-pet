@@ -3,7 +3,11 @@
 # A short report (compile errors, if any) is also pushed to the "ci/build" branch.
 
 name: build
-on: [push, workflow_dispatch]
+on:
+  push:
+    # all-versions builds Fabric from fabric/ instead (see all-versions.yml).
+    branches-ignore: [all-versions]
+  workflow_dispatch:
 
 permissions:
   contents: write

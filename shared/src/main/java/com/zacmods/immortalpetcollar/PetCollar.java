@@ -4,13 +4,14 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.item.Item;
 
 /**
- * Immortal Pet Collar, NeoForge and Forge versions: a pet wearing the collar can't die.
- * (The Fabric version's copy of this file is src/main/java/com/zacmods/immortalpetcollar/PetCollar.java.)
+ * Immortal Pet Collar: a pet wearing the collar can't die. This code is shared by the Fabric, NeoForge and Forge
+ * versions for every Minecraft version (see gradle/layers.gradle for how older versions get their own pieces).
  *
  * <ul>
  *   <li>It takes half damage, and its health never goes below half a heart (see LivingEntityMixin).</li>
@@ -44,5 +45,10 @@ public final class PetCollar {
 
 	public static Item collar() {
 		return Platform.collar();
+	}
+
+	/** Makes the collar item. Each loader registers it under this key. */
+	public static Item newCollar(ResourceKey<Item> key) {
+		return new Item(Compat.itemProperties(key).stacksTo(16));
 	}
 }

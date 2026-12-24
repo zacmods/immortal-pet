@@ -48,7 +48,7 @@ public class WeakPetGoal extends Goal {
 	/** Gives the goal to every animal that can be a pet. It does nothing until the animal wears a collar. */
 	public static void addTo(Entity entity) {
 		if (entity instanceof Mob mob && entity instanceof OwnableEntity) {
-			GoalSelector goals = mob.goalSelector; // made public by NeoForge and Forge
+			GoalSelector goals = Platform.goalSelector(mob);
 
 			// The same animal can load more than once.
 			if (goals.getAvailableGoals().stream().noneMatch(goal -> goal.getGoal() instanceof WeakPetGoal)) {
@@ -89,7 +89,7 @@ public class WeakPetGoal extends Goal {
 		pet.getNavigation().stop();
 
 		if (owner instanceof ServerPlayer player) {
-			player.sendOverlayMessage(CollarUse.message("weak", pet));
+			Compat.overlay(player, CollarUse.message("weak", pet));
 		}
 	}
 

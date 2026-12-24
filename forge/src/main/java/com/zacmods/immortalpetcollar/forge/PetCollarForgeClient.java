@@ -37,7 +37,9 @@ final class PetCollarForgeClient {
 	@SuppressWarnings({"unchecked", "rawtypes"})
 	private static void addLayers(EntityRenderersEvent.AddLayers event) {
 		for (EntityType<?> type : CollarLayer.TEXTURES.keySet()) {
-			CollarLayer.addTo(type, event.getEntityRenderer((EntityType) type));
+			// Raw, because the renderer's type parameters differ between Minecraft versions.
+			Object renderer = event.getEntityRenderer((EntityType) type);
+			CollarLayer.addTo(type, renderer);
 		}
 	}
 

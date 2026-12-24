@@ -1,6 +1,8 @@
 package com.zacmods.immortalpetcollar;
 
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.ai.goal.GoalSelector;
 import net.minecraft.world.item.Item;
 
 import com.zacmods.immortalpetcollar.neoforge.PetCollarNeoForge;
@@ -27,5 +29,10 @@ public final class Platform {
 
 	public static Item collar() {
 		return PetCollarNeoForge.COLLAR.get();
+	}
+
+	/** NeoForge makes the field public. */
+	public static GoalSelector goalSelector(Mob mob) {
+		return mob.goalSelector;
 	}
 }

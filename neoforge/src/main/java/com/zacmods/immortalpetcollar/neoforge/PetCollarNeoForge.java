@@ -2,10 +2,7 @@ package com.zacmods.immortalpetcollar.neoforge;
 
 import java.util.function.Supplier;
 
-import com.mojang.serialization.Codec;
-
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -38,11 +35,10 @@ public final class PetCollarNeoForge {
 	private static final DeferredRegister<AttachmentType<?>> ATTACHMENTS = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, PetCollar.MOD_ID);
 
 	public static final DeferredItem<Item> COLLAR = ITEMS.register("pet_collar",
-			id -> new Item(new Item.Properties().stacksTo(16).setId(ResourceKey.create(Registries.ITEM, id))));
+			id -> PetCollar.newCollar(ResourceKey.create(Registries.ITEM, id)));
 
 	/** Present on every pet that wears the collar. Saved with the pet, and sent to players' games. */
-	public static final Supplier<AttachmentType<Boolean>> COLLARED = ATTACHMENTS.register("collared",
-			() -> AttachmentType.builder(() -> Boolean.TRUE).serialize(Codec.BOOL.fieldOf("collared")).sync(ByteBufCodecs.BOOL).build());
+	public static final Supplier<AttachmentType<Boolean>> COLLARED = ATTACHMENTS.register("collared", Attachments::collared);
 
 	public PetCollarNeoForge(IEventBus modBus) {
 		ITEMS.register(modBus);

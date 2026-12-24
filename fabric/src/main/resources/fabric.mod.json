@@ -1,0 +1,31 @@
+{
+	"schemaVersion": 1,
+	"id": "zacs_immortal_pet_collar",
+	"version": "${version}",
+	"name": "Immortal Pet Collar",
+	"description": "A collar that keeps your pet alive. It takes half damage, never drops below half a heart, and comes to you when it's badly hurt.",
+	"authors": [
+		"ZacMods"
+	],
+	"license": "MIT",
+	"icon": "assets/zacs_immortal_pet_collar/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.zacmods.immortalpetcollar.fabric.PetCollarFabric"
+		],
+		"client": [
+			"com.zacmods.immortalpetcollar.fabric.PetCollarFabricClient"
+		]
+	},
+	"mixins": [
+		"zacs_immortal_pet_collar.mixins.json",
+		"zacs_immortal_pet_collar.fabric.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.16.0",
+		"minecraft": "${minecraft}",
+		"java": ">=${java}",
+		"fabric-api": "*"
+	}
+}

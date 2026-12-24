@@ -5,6 +5,8 @@
 
 on:
   push:
+    # all-versions builds Fabric from fabric/ instead (see all-versions.yml).
+    branches-ignore: [all-versions]
   workflow_dispatch:
 
 name: Boot test

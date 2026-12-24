@@ -1,5 +1,7 @@
 package com.zacmods.immortalpetcollar;
 
+import java.util.UUID;
+
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -43,13 +45,13 @@ public final class CollarUse {
 	}
 
 	private static InteractionResult putOn(ServerLevel level, ServerPlayer player, ItemStack held, Mob pet) {
-		var owner = ((OwnableEntity) pet).getOwnerReference();
+		UUID owner = Compat.ownerId((OwnableEntity) pet);
 
 		if (owner == null) {
 			return refuse(player, "not_tamed", pet);
 		}
 
-		if (!owner.getUUID().equals(player.getUUID())) {
+		if (!owner.equals(player.getUUID())) {
 			return refuse(player, "not_yours", pet);
 		}
 
@@ -65,21 +67,21 @@ public final class CollarUse {
 
 		level.sendParticles(ParticleTypes.HEART, pet.getX(), pet.getY() + pet.getBbHeight(), pet.getZ(), 7, 0.4, 0.3, 0.4, 0.02);
 		sound(level, pet, "item.armor.equip_leather");
-		player.sendOverlayMessage(message("put_on", pet));
+		Compat.overlay(player, message("put_on", pet));
 		return InteractionResult.SUCCESS;
 	}
 
 	private static InteractionResult takeOff(ServerLevel level, ServerPlayer player, Mob pet) {
-		var owner = ((OwnableEntity) pet).getOwnerReference();
+		UUID owner = Compat.ownerId((OwnableEntity) pet);
 
 		// Creative players can always do it: /kill doesn't work on a collared pet.
-		if (!player.isCreative() && owner != null && !owner.getUUID().equals(player.getUUID())) {
+		if (!player.isCreative() && owner != null && !owner.equals(player.getUUID())) {
 			return refuse(player, "not_yours", pet);
 		}
 
 		Platform.setCollared(pet, false);
 		sound(level, pet, "entity.sheep.shear");
-		player.sendOverlayMessage(message("take_off", pet));
+		Compat.overlay(player, message("take_off", pet));
 		ItemStack collar = new ItemStack(PetCollar.collar());
 
 		// Checked first because adding to a full inventory in creative mode silently deletes the item.
@@ -91,7 +93,7 @@ public final class CollarUse {
 	}
 
 	private static InteractionResult refuse(ServerPlayer player, String why, Mob pet) {
-		player.sendOverlayMessage(message(why, pet));
+		Compat.overlay(player, message(why, pet));
 		return InteractionResult.FAIL;
 	}
 

@@ -1,10 +1,11 @@
-# Builds the NeoForge and Forge versions for every supported Minecraft version (8 jars), then starts each one
-# in a real dedicated server and a real client (on a virtual display) and fails if either crashes or reports a
-# mixin or data error for this mod.
+# Builds the Fabric, NeoForge and Forge versions for every supported Minecraft version (33 jars), then starts
+# each one in a real dedicated server and a real client (on a virtual display) and fails if either crashes or
+# reports a mixin or data error for this mod.
 # Each jar is attached to the run as an artifact named immortal-pet-collar-<loader>-<minecraft version>.
-# A short report for all 8 is pushed to the ci/loaders branch.
+# A short report for all of them is pushed to the ci/loaders branch.
+# Put [build only] in a commit message to only compile, without starting the game (much quicker).
 
-name: NeoForge and Forge
+name: All loaders and versions
 on: [push, workflow_dispatch]
 
 permissions:
@@ -20,8 +21,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        loader: [neoforge, forge]
-        mc: ['26.1', '26.2', '26.3', '26.4']
+        loader: [fabric, neoforge, forge]
+        mc: ['1.21.1', '1.21.3', '1.21.4', '1.21.5', '1.21.8', '1.21.10', '1.21.11', '26.1', '26.2', '26.3', '26.4']
     env:
       LOADER: ${{ matrix.loader }}
       MC: ${{ matrix.mc }}
@@ -29,7 +30,10 @@ jobs:
       - uses: actions/checkout@v6
       - uses: actions/setup-java@v5
         with:
-          java-version: '25'
+          # 21 runs Minecraft 1.21.x; 25 (the last one listed, so the default) runs Gradle and 26.x.
+          java-version: |
+            21
+            25
           distribution: 'microsoft'
       - uses: gradle/actions/setup-gradle@v6
       - name: Install a virtual display
@@ -69,7 +73,7 @@ jobs:
 
       - name: Boot a dedicated server
         id: server
-        if: steps.build.outcome == 'success'
+        if: steps.build.outcome == 'success' && !contains(github.event.head_commit.message, '[build only]')
         continue-on-error: true
         run: |
           mkdir -p "$LOADER/run"
@@ -90,7 +94,7 @@ jobs:
 
       - name: Boot a client to the title screen
         id: client
-        if: steps.build.outcome == 'success'
+        if: steps.build.outcome == 'success' && !contains(github.event.head_commit.message, '[build only]')
         continue-on-error: true
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'
@@ -144,7 +148,7 @@ jobs:
           name: immortal-pet-collar-${{ matrix.loader }}-${{ matrix.mc }}
           path: ${{ matrix.loader }}/build/libs/*[0-9].jar
       - name: Fail if anything failed
-        if: steps.build.outcome != 'success' || steps.server.outcome != 'success' || steps.client.outcome != 'success'
+        if: steps.build.outcome != 'success' || steps.server.outcome == 'failure' || steps.client.outcome == 'failure'
         run: exit 1
 
   report:
@@ -160,8 +164,10 @@ jobs:
       - name: Publish all reports to the ci/loaders branch
         run: |
           cd out
-          head -qn1 neoforge-26.?.txt forge-26.?.txt 2>/dev/null | grep -v '^$' > summary.txt || true
+          for loader in fabric neoforge forge; do
+            for f in $(ls $loader-*.txt 2>/dev/null | grep -vE -- '-(build-tail|server-tail|client-tail|libs|probe)\.txt$' | sort -V); do head -1 "$f"; done
+          done > summary.txt
           cat summary.txt
           git init -q && git checkout -q -b ci/loaders && git add . \
-            && git -c user.name="ZacMods" -c user.email="zacmods@users.noreply.github.com" commit -qm "NeoForge/Forge reports for $GITHUB_SHA" \
+            && git -c user.name="ZacMods" -c user.email="zacmods@users.noreply.github.com" commit -qm "Reports for all loaders and versions, $GITHUB_SHA" \
             && git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci/loaders

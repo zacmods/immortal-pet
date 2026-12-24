@@ -2,6 +2,8 @@ package com.zacmods.immortalpetcollar.client;
 
 import java.util.Map;
 
+import org.jspecify.annotations.Nullable;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import net.minecraft.client.model.EntityModel;
@@ -11,7 +13,6 @@ import net.minecraft.client.model.animal.feline.BabyCatModel;
 import net.minecraft.client.model.animal.llama.BabyLlamaModel;
 import net.minecraft.client.model.animal.wolf.BabyWolfModel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
@@ -54,13 +55,23 @@ public class CollarLayer<S extends LivingEntityRenderState, M extends EntityMode
 		baby = PetCollar.id("textures/entity/collar/" + animal + "_baby.png");
 	}
 
+	/**
+	 * The collar layer for an animal's renderer, or null if it isn't one of the animals listed above. The renderer
+	 * is an Object because its type parameters differ between Minecraft versions; the loaders just pass it on.
+	 */
+	@SuppressWarnings({"unchecked", "rawtypes"})
+	public static @Nullable RenderLayer<?, ?> create(EntityType<?> type, Object renderer) {
+		String animal = TEXTURES.get(type);
+		return animal != null && renderer instanceof LivingEntityRenderer living ? new CollarLayer(living, animal) : null;
+	}
+
 	/** Adds the collar to an animal's renderer, if it's one of the animals listed above. */
 	@SuppressWarnings({"unchecked", "rawtypes"})
-	public static void addTo(EntityType<?> type, EntityRenderer<?, ?> renderer) {
-		String animal = TEXTURES.get(type);
+	public static void addTo(EntityType<?> type, Object renderer) {
+		RenderLayer layer = create(type, renderer);
 
-		if (animal != null && renderer instanceof LivingEntityRenderer living) {
-			living.addLayer(new CollarLayer(living, animal));
+		if (layer != null) {
+			((LivingEntityRenderer) renderer).addLayer(layer);
 		}
 	}
 

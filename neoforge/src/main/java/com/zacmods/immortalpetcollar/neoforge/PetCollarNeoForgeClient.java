@@ -2,7 +2,6 @@ package com.zacmods.immortalpetcollar.neoforge;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 
 import net.neoforged.api.distmarker.Dist;
@@ -23,10 +22,12 @@ public final class PetCollarNeoForgeClient {
 		NeoForge.EVENT_BUS.addListener(PetCollarNeoForgeClient::addTooltip);
 	}
 
-	@SuppressWarnings("unchecked")
+	@SuppressWarnings({"unchecked", "rawtypes"})
 	private static void addLayers(EntityRenderersEvent.AddLayers event) {
 		for (EntityType<?> type : CollarLayer.TEXTURES.keySet()) {
-			CollarLayer.addTo(type, event.getRenderer((EntityType<? extends Entity>) type));
+			// Raw, because the renderer's type parameters differ between Minecraft versions.
+			Object renderer = event.getRenderer((EntityType) type);
+			CollarLayer.addTo(type, renderer);
 		}
 	}
 
