@@ -75,6 +75,16 @@ jobs:
               javap -cp "$CP" -p "$c" >> out/probe.txt 2>&1 || true
             done < ci/probe-loaders.txt
           fi
+          # ci/probe-code-<loader>-<mc>.txt lists classes whose method calls and text constants to print.
+          if [ -s "ci/probe-code-$LOADER-$MC.txt" ]; then
+            [ -s cp.txt ] || ./gradlew -p "$LOADER" -q --no-configuration-cache printClasspath -Pmc="$MC" > cp.txt 2>/dev/null || true
+            CP="$(tail -1 cp.txt)"
+            while read -r c; do
+              [ -z "$c" ] && continue
+              echo "=== $c" >> out/probe.txt
+              javap -cp "$CP" -c -p "$c" 2>&1 | grep -E '^  [a-z].*\(|ldc|invoke|getstatic' >> out/probe.txt || true
+            done < "ci/probe-code-$LOADER-$MC.txt"
+          fi
 
       - name: Start a real server with the finished jar
         id: real
