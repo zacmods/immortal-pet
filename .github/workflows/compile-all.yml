@@ -59,7 +59,8 @@ jobs:
                 javap -cp "$CP" -p "$c" >> "out/$LOADER-$mc-probe.txt" 2>&1 || true
               done < ci/probe-loaders.txt
             fi
-            echo "$(head -1 out/$LOADER-$mc.txt)"
+            # The whole report in the log too, for reading it without downloading the artifact.
+            head -60 "out/$LOADER-$mc.txt"
           done
       - uses: actions/upload-artifact@v7
         if: always()
