@@ -31,6 +31,8 @@ sourceSets.main {
 	}
 	resources {
 		srcDir '../shared/src/main/resources'
+		// Data files that are written differently for this Minecraft version. They replace the Fabric copies.
+		srcDir "../shared/versions/${mc}/resources"
 	}
 }
 
@@ -67,13 +69,15 @@ processResources {
 			mod_version            : project.version.toString(),
 			minecraft_version_range: v.minecraft_version_range,
 			forge_version_range    : v.forge_version_range,
+			pack_format            : v.pack_format,
 	]
 	inputs.properties replaceProperties
-	filesMatching('META-INF/mods.toml') {
+	filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) {
 		expand replaceProperties
 	}
 
-	// Pictures, recipe and text from the Fabric version.
+	// Pictures, recipe and text from the Fabric version, unless this Minecraft version has its own copy.
+	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 	from('../src/main/resources') {
 		include 'assets/**', 'data/**'
 	}

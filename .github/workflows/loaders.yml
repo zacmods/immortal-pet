@@ -15,7 +15,8 @@ env:
 
 jobs:
   build:
-    runs-on: ubuntu-24.04
+    # The newest image: its graphics driver is one Minecraft 26.4.1 accepts on a virtual display.
+    runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:

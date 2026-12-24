@@ -30,6 +30,8 @@ sourceSets.main {
 	}
 	resources {
 		srcDir '../shared/src/main/resources'
+		// Data files that are written differently for this Minecraft version. They replace the Fabric copies.
+		srcDir "../shared/versions/${mc}/resources"
 	}
 }
 
@@ -70,7 +72,8 @@ sourceSets.main.resources.srcDir generateModMetadata
 neoForge.ideSyncTask generateModMetadata
 
 processResources {
-	// Pictures, recipe and text from the Fabric version.
+	// Pictures, recipe and text from the Fabric version, unless this Minecraft version has its own copy.
+	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 	from('../src/main/resources') {
 		include 'assets/**', 'data/**'
 	}
