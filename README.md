@@ -1,6 +1,6 @@
 # Immortal Pet Collar
 
-By **ZacMods**. A mod for **Minecraft 26.4** (Fabric), and **26.1 to 26.4** (NeoForge and Forge), that adds a collar your pet can't die in.
+By **ZacMods**. A mod for **Minecraft 1.21.1 to 26.4** on **Fabric, NeoForge and Forge**, that adds a collar your pet can't die in.
 
 **Recipe:** 5 leather in a helmet shape, with a golden apple in the bottom middle slot.
 
@@ -31,30 +31,47 @@ Dogs, cats, parrots, horses, donkeys, mules, llamas and anything else that has a
 - Horses, donkeys, mules and llamas can't teleport, so a hurt one only comes if you're within 32 blocks. They hang their head instead of sitting.
 - The server and every player need the mod. On Fabric they also need Fabric API.
 
-## NeoForge and Forge versions
+## Versions
 
-There is one jar per loader and Minecraft version:
+There is one jar per loader and Minecraft version. Where one jar covers several Minecraft versions, it was built and
+tested on the newest of them.
 
-| | NeoForge | Forge |
-|---|---|---|
-| 26.1 | 26.1.2.130, works on 26.1 to 26.1.2 | 64.1.8, Minecraft 26.1.2 only (Forge has no 26.1 or 26.1.1) |
-| 26.2 | 26.2.0.95 | 65.1.10 |
-| 26.3 | 26.3.0.119 | 66.1.13 |
-| 26.4 | 26.4.1.5-beta, works on 26.4 and 26.4.1 | 68.0.1 (26.4.1); also allows Forge 67 (26.4) |
+| Jar | Covers | Fabric API | NeoForge | Forge |
+|---|---|---|---|---|
+| 1.21.1 | 1.21, 1.21.1 (NeoForge, Forge: 1.21.1) | 0.116.19 | 21.1.268 | 52.1.22 |
+| 1.21.3 | 1.21.2, 1.21.3 (NeoForge, Forge: 1.21.3) | 0.114.1 | 21.3.100 | 53.1.16 |
+| 1.21.4 | 1.21.4 | 0.119.4 | 21.4.161 | 54.1.22 |
+| 1.21.5 | 1.21.5 | 0.128.2 | 21.5.101 | 55.1.18 |
+| 1.21.8 | 1.21.6 to 1.21.8 | 0.136.1 | 21.8.57 | 58.1.26 |
+| 1.21.10 | 1.21.9, 1.21.10 | 0.138.4 | 21.10.64 | 60.1.18 |
+| 1.21.11 | 1.21.11 | 0.141.7 | 21.11.48 | 61.2.6 |
+| 26.1 | 26.1 to 26.1.2 (Forge: 26.1.2) | 0.155.5 | 26.1.2.130 | 64.1.8 |
+| 26.2 | 26.2 | 0.161.2 | 26.2.0.95 | 65.1.10 |
+| 26.3 | 26.3 | 0.170.0 | 26.3.0.119 | 66.1.13 |
+| 26.4 | 26.4, 26.4.1 | 0.169.4 | 26.4.1.5-beta | 68.0.1 (also allows 67) |
 
-The GitHub workflow **NeoForge and Forge** builds all 8 jars on every push, starts each one in a real server and
-client, and attaches them to the run. To build one yourself: `./gradlew -p neoforge build -Pmc=26.1` (or `-p forge`,
-and 26.1 to 26.4). The jar is in `neoforge/build/libs` or `forge/build/libs`.
+To build one: `./gradlew -p fabric build -Pmc=1.21.1` (or `-p neoforge`, `-p forge`, and any version in the table).
+The jar is in `fabric/build/libs`, `neoforge/build/libs` or `forge/build/libs`.
 
-- `shared/` holds the game code for the NeoForge and Forge versions. `shared/versions/` has the few lines that differ
-  between Minecraft versions.
-- `neoforge/` and `forge/` start the mod on each loader. The loader and Minecraft version numbers are in their
-  `versions/` folders.
-- The pictures, recipe and text are shared with the Fabric version, so change them only in `src/main/resources`.
+On every push, the workflow **All loaders and versions** builds all 33 jars and starts each one three ways: in a real
+server installed the way players do it, and in a development server and client. **In-game check and screenshots**
+(commits with `[screens]`) opens a real Fabric game on each 1.21.x version, checks the collar goes on, halves damage,
+survives `/kill` and saves a pet from the void, and photographs every kind of pet wearing it (branch `ci/screens-all`).
+
+How the code is laid out:
+
+- `shared/` holds the game code for all three loaders, written for the newest Minecraft.
+- Older versions swap in a few files of their own from `shared/layers/`. Which ones, and any names Mojang changed
+  since (such as `ResourceLocation`, now `Identifier`), are listed in `shared/versions/<version>.properties`.
+  `gradle/layers.gradle` puts each version together.
+- `fabric/`, `neoforge/` and `forge/` start the mod on each loader, with their own `layers/` for loader changes. Their
+  `versions/` folders have the loader and Minecraft version numbers.
+- The pictures, recipe and text are in `src/main/resources`, shared by every version.
+- The root project (`src/`, built by `build.yml`) is the original Fabric 26.4 version with its game tests.
 
 ## Changing things
 
-- **Damage and lowest health:** the two numbers near the top of `PetCollar.java` (Fabric: `src/main/java/...`, NeoForge and Forge: `shared/src/main/java/...`)
+- **Damage and lowest health:** the two numbers near the top of `PetCollar.java` (`shared/src/main/java/...`; the root Fabric 26.4 project has its own copy in `src/main/java/...`)
 - **When a pet counts as weak, and how fast it moves:** the numbers at the top of `WeakPetGoal.java` (same two places)
 - **Recipe:** `src/main/resources/data/zacs_immortal_pet_collar/recipe/pet_collar.json`
 - **Collar pictures:** `src/main/resources/assets/zacs_immortal_pet_collar/textures/entity/collar/`

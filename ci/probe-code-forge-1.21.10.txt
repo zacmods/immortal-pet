@@ -1,2 +1,0 @@
-net.minecraftforge.resource.ResourcePackLoader
-net.minecraftforge.resource.PathPackResources
