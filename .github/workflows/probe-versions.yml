@@ -1,0 +1,41 @@
+# Lists the loader and library versions available for each Minecraft version, for porting.
+# Runs only when this file changes, or by hand from the Actions tab. The list is in the run's log.
+
+name: Probe versions
+on:
+  push:
+    paths: ['.github/workflows/probe-versions.yml']
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: List versions
+        run: |
+          meta() { curl -sf "$1" | grep -oE '<version>[^<]+</version>' | sed -E 's#</?version>##g'; }
+          echo "== Fabric Loom (newest 15)"; meta https://maven.fabricmc.net/net/fabricmc/fabric-loom/maven-metadata.xml | grep -v SNAPSHOT | tail -15
+          echo "== Fabric Loader (newest 5)"; meta https://maven.fabricmc.net/net/fabricmc/fabric-loader/maven-metadata.xml | tail -5
+          echo "== Fabric API, newest for each 1.21.x"
+          FAPI=$(meta https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/maven-metadata.xml)
+          for v in 1.21 1.21.1 1.21.2 1.21.3 1.21.4 1.21.5 1.21.6 1.21.7 1.21.8 1.21.9 1.21.10 1.21.11 26.1 26.1.2; do echo "$v: $(echo "$FAPI" | grep -E "\+$v$" | sort -V | tail -1)"; done
+          echo "== NeoForge, newest for each 1.21.x"
+          NEO=$(meta https://maven.neoforged.net/releases/net/neoforged/neoforge/maven-metadata.xml)
+          for p in 21.0 21.1 21.2 21.3 21.4 21.5 21.6 21.7 21.8 21.9 21.10 21.11; do echo "$p: $(echo "$NEO" | grep -E "^$p\.[0-9]+(-beta)?$" | sort -V | tail -1)"; done
+          echo "== ModDevGradle (newest 5)"; meta https://maven.neoforged.net/releases/net/neoforged/moddev/net.neoforged.moddev.gradle.plugin/maven-metadata.xml | tail -5
+          echo "== Forge, newest for each 1.21.x"
+          FORGE=$(meta https://maven.minecraftforge.net/net/minecraftforge/forge/maven-metadata.xml)
+          for v in 1.21 1.21.1 1.21.2 1.21.3 1.21.4 1.21.5 1.21.6 1.21.7 1.21.8 1.21.9 1.21.10 1.21.11; do echo "$v: $(echo "$FORGE" | grep -E "^$v-" | sort -V | tail -1)"; done
+          echo "== ForgeGradle (newest 8)"; meta https://maven.minecraftforge.net/net/minecraftforge/gradle/ForgeGradle/maven-metadata.xml | tail -8
+          echo "== Forge promotions (recommended/latest)"; curl -sf https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json | tr ',' '\n' | grep -E '"1\.21' || true
+          echo "== Mojang pack formats"
+          curl -sf https://piston-meta.mojang.com/mc/game/version_manifest_v2.json > manifest.json
+          for v in 1.21.1 1.21.3 1.21.4 1.21.5 1.21.8 1.21.10 1.21.11; do
+            url=$(python3 -c "import json,sys; m=json.load(open('manifest.json')); print(next(x['url'] for x in m['versions'] if x['id']=='$v'))")
+            jar=$(curl -sf "$url" | python3 -c "import json,sys; print(json.load(sys.stdin)['downloads']['server']['url'])")
+            curl -sfo server.jar "$jar"
+            # Newer server jars are a bundler: the real game jar is inside META-INF/versions.
+            inner=$(unzip -Z1 server.jar | grep -E '^META-INF/versions/.*\.jar$' | head -1)
+            if [ -n "$inner" ]; then unzip -qo server.jar "$inner" -d s && cp "s/$inner" game.jar; else cp server.jar game.jar; fi
+            echo "$v: $(unzip -p game.jar version.json | tr -d '\n\t ' | grep -oE '"pack_version":\{[^}]*\}|"pack_version":[0-9]+')"
+          done
