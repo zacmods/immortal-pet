@@ -3,7 +3,7 @@
 # reports a mixin or data error for this mod.
 # Each jar is attached to the run as an artifact named immortal-pet-collar-<loader>-<minecraft version>.
 # A short report for all of them is pushed to the ci/loaders branch.
-# Put [build only] in a commit message to only compile, without starting the game (much quicker).
+# Commits with [build only] in the message skip this; compile-all.yml just compiles them (much quicker).
 
 name: All loaders and versions
 on: [push, workflow_dispatch]
@@ -16,6 +16,8 @@ env:
 
 jobs:
   build:
+    # Commits marked [build only] are only compiled, by compile-all.yml.
+    if: ${{ !contains(github.event.head_commit.message, '[build only]') }}
     # The newest image: its graphics driver is one Minecraft 26.4.1 accepts on a virtual display.
     runs-on: ubuntu-latest
     strategy:
@@ -36,6 +38,9 @@ jobs:
             25
           distribution: 'microsoft'
       - uses: gradle/actions/setup-gradle@v6
+        with:
+          # Keep Minecraft and the loaders' set-up files between runs on this branch too, not just on main.
+          cache-read-only: false
       - name: Install a virtual display
         run: |
           sudo apt-get update -qq
@@ -153,7 +158,7 @@ jobs:
 
   report:
     needs: build
-    if: always()
+    if: always() && needs.build.result != 'skipped'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/download-artifact@v7
