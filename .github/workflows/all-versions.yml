@@ -34,10 +34,10 @@ jobs:
           loaders = ['fabric', 'neoforge', 'forge']
           versions = ['1.21.1', '1.21.3', '1.21.4', '1.21.5', '1.21.8', '1.21.10', '1.21.11', '26.1', '26.2', '26.3', '26.4']
           every = [{'loader': l, 'mc': v} for l in loaders for v in versions]
-          found = re.search(r'\[only ([^\]]+)\]', os.environ.get('MESSAGE', ''))
-          if found:
-              wanted = set(found.group(1).split())
-              every = [e for e in every if e['loader'] + '-' + e['mc'] in wanted]
+          wanted = set(' '.join(re.findall(r'\[only ([^\]]+)\]', os.environ.get('MESSAGE', ''))).split())
+          chosen = [e for e in every if e['loader'] + '-' + e['mc'] in wanted]
+          if chosen:
+              every = chosen
           print('matrix=' + json.dumps({'include': every}))
           PY
 
