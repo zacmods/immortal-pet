@@ -1,0 +1,23 @@
+
+> Configure project :
+Fabric Loom: 1.19.7
+
+> Task :layerJava
+> Task :compileJava FROM-CACHE
+> Task :layerResources
+> Task :processResources
+> Task :classes
+> Task :processIncludeJars UP-TO-DATE
+> Task :compileTestJava NO-SOURCE
+> Task :processTestResources NO-SOURCE
+> Task :testClasses UP-TO-DATE
+> Task :jar
+> Task :assemble
+> Task :test NO-SOURCE
+> Task :validateAccessWidener NO-SOURCE
+> Task :check UP-TO-DATE
+> Task :build
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1798085541303.json
+
+BUILD SUCCESSFUL in 1s
+6 actionable tasks: 4 executed, 1 from cache, 1 up-to-date

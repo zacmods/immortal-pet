@@ -1,0 +1,133 @@
+=== net.minecraft.client.renderer.entity.layers.RenderLayer
+Compiled from "RenderLayer.java"
+public abstract class net.minecraft.client.renderer.entity.layers.RenderLayer<S extends net.minecraft.client.renderer.entity.state.EntityRenderState, M extends net.minecraft.client.model.EntityModel<? super S>> {
+  private final net.minecraft.client.renderer.entity.RenderLayerParent<S, M> renderer;
+  public net.minecraft.client.renderer.entity.layers.RenderLayer(net.minecraft.client.renderer.entity.RenderLayerParent<S, M>);
+  protected static <S extends net.minecraft.client.renderer.entity.state.LivingEntityRenderState> void coloredCutoutModelCopyLayerRender(net.minecraft.client.model.EntityModel<S>, net.minecraft.resources.ResourceLocation, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.MultiBufferSource, int, S, int);
+  protected static void renderColoredCutoutModel(net.minecraft.client.model.EntityModel<?>, net.minecraft.resources.ResourceLocation, com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.MultiBufferSource, int, net.minecraft.client.renderer.entity.state.LivingEntityRenderState, int);
+  public M getParentModel();
+  public abstract void render(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.client.renderer.MultiBufferSource, int, S, float, float);
+}
+=== net.minecraft.world.entity.TamableAnimal
+Compiled from "TamableAnimal.java"
+public abstract class net.minecraft.world.entity.TamableAnimal extends net.minecraft.world.entity.animal.Animal implements net.minecraft.world.entity.OwnableEntity {
+  public static final int TELEPORT_WHEN_DISTANCE_IS_SQ;
+  private static final int MIN_HORIZONTAL_DISTANCE_FROM_TARGET_AFTER_TELEPORTING;
+  private static final int MAX_HORIZONTAL_DISTANCE_FROM_TARGET_AFTER_TELEPORTING;
+  private static final int MAX_VERTICAL_DISTANCE_FROM_TARGET_AFTER_TELEPORTING;
+  private static final boolean DEFAULT_ORDERED_TO_SIT;
+  protected static final net.minecraft.network.syncher.EntityDataAccessor<java.lang.Byte> DATA_FLAGS_ID;
+  protected static final net.minecraft.network.syncher.EntityDataAccessor<java.util.Optional<net.minecraft.world.entity.EntityReference<net.minecraft.world.entity.LivingEntity>>> DATA_OWNERUUID_ID;
+  private boolean orderedToSit;
+  protected net.minecraft.world.entity.TamableAnimal(net.minecraft.world.entity.EntityType<? extends net.minecraft.world.entity.TamableAnimal>, net.minecraft.world.level.Level);
+  protected void defineSynchedData(net.minecraft.network.syncher.SynchedEntityData$Builder);
+  public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag);
+  public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag);
+  public boolean canBeLeashed();
+  public boolean handleLeashAtDistance(net.minecraft.world.entity.Entity, float);
+  protected void spawnTamingParticles(boolean);
+  public void handleEntityEvent(byte);
+  public boolean isTame();
+  public void setTame(boolean, boolean);
+  protected void applyTamingSideEffects();
+  public boolean isInSittingPose();
+  public void setInSittingPose(boolean);
+  public net.minecraft.world.entity.EntityReference<net.minecraft.world.entity.LivingEntity> getOwnerReference();
+  public void setOwner(net.minecraft.world.entity.LivingEntity);
+  public void setOwnerReference(net.minecraft.world.entity.EntityReference<net.minecraft.world.entity.LivingEntity>);
+  public void tame(net.minecraft.world.entity.player.Player);
+  public boolean canAttack(net.minecraft.world.entity.LivingEntity);
+  public boolean isOwnedBy(net.minecraft.world.entity.LivingEntity);
+  public boolean wantsToAttack(net.minecraft.world.entity.LivingEntity, net.minecraft.world.entity.LivingEntity);
+  public net.minecraft.world.scores.PlayerTeam getTeam();
+  protected boolean considersEntityAsAlly(net.minecraft.world.entity.Entity);
+  public void die(net.minecraft.world.damagesource.DamageSource);
+  public boolean isOrderedToSit();
+  public void setOrderedToSit(boolean);
+  public void tryToTeleportToOwner();
+  public boolean shouldTryTeleportToOwner();
+  private void teleportToAroundBlockPos(net.minecraft.core.BlockPos);
+  private boolean maybeTeleportTo(int, int, int);
+  private boolean canTeleportTo(net.minecraft.core.BlockPos);
+  public final boolean unableToMoveToOwner();
+  protected boolean canFlyToOwner();
+  static {};
+}
+=== net.minecraftforge.event.TickEvent$ServerTickEvent
+Error: class not found: net.minecraftforge.event.TickEvent$ServerTickEvent
+=== net.minecraftforge.client.event.EntityRenderersEvent$AddLayers
+Error: class not found: net.minecraftforge.client.event.EntityRenderersEvent$AddLayers
+=== net.neoforged.neoforge.attachment.AttachmentType$Builder
+Compiled from "AttachmentType.java"
+public class net.neoforged.neoforge.attachment.AttachmentType$Builder<T> {
+  private final java.util.function.Function<net.neoforged.neoforge.attachment.IAttachmentHolder, T> defaultValueSupplier;
+  private net.neoforged.neoforge.attachment.IAttachmentSerializer<?, T> serializer;
+  private boolean copyOnDeath;
+  private net.neoforged.neoforge.attachment.IAttachmentCopyHandler<T> copyHandler;
+  private net.neoforged.neoforge.attachment.AttachmentType$Builder(java.util.function.Function<net.neoforged.neoforge.attachment.IAttachmentHolder, T>);
+  public net.neoforged.neoforge.attachment.AttachmentType$Builder<T> serialize(net.neoforged.neoforge.attachment.IAttachmentSerializer<?, T>);
+  public net.neoforged.neoforge.attachment.AttachmentType$Builder<T> serialize(com.mojang.serialization.Codec<T>);
+  public net.neoforged.neoforge.attachment.AttachmentType$Builder<T> serialize(com.mojang.serialization.Codec<T>, java.util.function.Predicate<? super T>);
+  public net.neoforged.neoforge.attachment.AttachmentType$Builder<T> copyOnDeath();
+  public net.neoforged.neoforge.attachment.AttachmentType$Builder<T> copyHandler(net.neoforged.neoforge.attachment.IAttachmentCopyHandler<T>);
+  public net.neoforged.neoforge.attachment.AttachmentType<T> build();
+}
+=== net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext
+Error: class not found: net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext
+=== net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext
+Error: class not found: net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext
+=== net.fabricmc.fabric.api.client.gametest.v1.world.TestWorldBuilder
+Error: class not found: net.fabricmc.fabric.api.client.gametest.v1.world.TestWorldBuilder
+=== net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext
+Error: class not found: net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext
+=== net.fabricmc.fabric.api.client.gametest.v1.context.TestClientWorldContext
+Error: class not found: net.fabricmc.fabric.api.client.gametest.v1.context.TestClientWorldContext
+=== net.fabricmc.fabric.api.client.gametest.v1.TestInput
+Error: class not found: net.fabricmc.fabric.api.client.gametest.v1.TestInput
+=== net.minecraft.client.gui.screens.worldselection.WorldOpenFlows
+Compiled from "WorldOpenFlows.java"
+public class net.minecraft.client.gui.screens.worldselection.WorldOpenFlows {
+  private static final org.slf4j.Logger LOGGER;
+  private static final java.util.UUID WORLD_PACK_ID;
+  private final net.minecraft.client.Minecraft minecraft;
+  private final net.minecraft.world.level.storage.LevelStorageSource levelSource;
+  public net.minecraft.client.gui.screens.worldselection.WorldOpenFlows(net.minecraft.client.Minecraft, net.minecraft.world.level.storage.LevelStorageSource);
+  public void createFreshLevel(java.lang.String, net.minecraft.world.level.LevelSettings, net.minecraft.world.level.levelgen.WorldOptions, java.util.function.Function<net.minecraft.core.HolderLookup$Provider, net.minecraft.world.level.levelgen.WorldDimensions>, net.minecraft.client.gui.screens.Screen);
+  private net.minecraft.world.level.storage.LevelStorageSource$LevelStorageAccess createWorldAccess(java.lang.String);
+  public void createLevelFromExistingSettings(net.minecraft.world.level.storage.LevelStorageSource$LevelStorageAccess, net.minecraft.server.ReloadableServerResources, net.minecraft.core.LayeredRegistryAccess<net.minecraft.server.RegistryLayer>, net.minecraft.world.level.storage.WorldData);
+  public net.minecraft.server.WorldStem loadWorldStem(com.mojang.serialization.Dynamic<?>, boolean, net.minecraft.server.packs.repository.PackRepository) throws java.lang.Exception;
+  public com.mojang.datafixers.util.Pair<net.minecraft.world.level.LevelSettings, net.minecraft.client.gui.screens.worldselection.WorldCreationContext> recreateWorldData(net.minecraft.world.level.storage.LevelStorageSource$LevelStorageAccess) throws java.lang.Exception;
+  private <D, R> R loadWorldDataBlocking(net.minecraft.server.WorldLoader$PackConfig, net.minecraft.server.WorldLoader$WorldDataSupplier<D>, net.minecraft.server.WorldLoader$ResultFactory<D, R>) throws java.lang.Exception;
+  private void askForBackup(net.minecraft.world.level.storage.LevelStorageSource$LevelStorageAccess, boolean, java.lang.Runnable, java.lang.Runnable);
+  public static void confirmWorldCreation(net.minecraft.client.Minecraft, net.minecraft.client.gui.screens.worldselection.CreateWorldScreen, com.mojang.serialization.Lifecycle, java.lang.Runnable, boolean);
+  public void openWorld(java.lang.String, java.lang.Runnable);
+  private void openWorldLoadLevelData(net.minecraft.world.level.storage.LevelStorageSource$LevelStorageAccess, java.lang.Runnable);
+  private void openWorldCheckVersionCompatibility(net.minecraft.world.level.storage.LevelStorageSource$LevelStorageAccess, net.minecraft.world.level.storage.LevelSummary, com.mojang.serialization.Dynamic<?>, java.lang.Runnable);
+  private void openWorldLoadLevelStem(net.minecraft.world.level.storage.LevelStorageSource$LevelStorageAccess, com.mojang.serialization.Dynamic<?>, boolean, java.lang.Runnable);
+  private void openWorldCheckWorldStemCompatibility(net.minecraft.world.level.storage.LevelStorageSource$LevelStorageAccess, net.minecraft.server.WorldStem, net.minecraft.server.packs.repository.PackRepository, java.lang.Runnable);
+  private void openWorldLoadBundledResourcePack(net.minecraft.world.level.storage.LevelStorageSource$LevelStorageAccess, net.minecraft.server.WorldStem, net.minecraft.server.packs.repository.PackRepository, java.lang.Runnable);
+  private void openWorldCheckDiskSpace(net.minecraft.world.level.storage.LevelStorageSource$LevelStorageAccess, net.minecraft.server.WorldStem, net.minecraft.client.resources.server.DownloadedPackSource, net.minecraft.server.packs.repository.PackRepository, java.lang.Runnable);
+  private void openWorldDoLoad(net.minecraft.world.level.storage.LevelStorageSource$LevelStorageAccess, net.minecraft.server.WorldStem, net.minecraft.server.packs.repository.PackRepository);
+  private java.util.concurrent.CompletableFuture<java.lang.Void> loadBundledResourcePack(net.minecraft.client.resources.server.DownloadedPackSource, net.minecraft.world.level.storage.LevelStorageSource$LevelStorageAccess);
+  private java.util.concurrent.CompletableFuture<java.lang.Boolean> promptBundledPackLoadFailure();
+  private void lambda$openWorldCheckDiskSpace$18(net.minecraft.world.level.storage.LevelStorageSource$LevelStorageAccess, net.minecraft.server.WorldStem, net.minecraft.server.packs.repository.PackRepository, net.minecraft.client.resources.server.DownloadedPackSource, java.lang.Runnable, boolean);
+  private java.lang.Void lambda$openWorldLoadBundledResourcePack$17(java.lang.Throwable);
+  private void lambda$openWorldLoadBundledResourcePack$16(net.minecraft.world.level.storage.LevelStorageSource$LevelStorageAccess, net.minecraft.server.WorldStem, net.minecraft.client.resources.server.DownloadedPackSource, net.minecraft.server.packs.repository.PackRepository, java.lang.Runnable, java.lang.Boolean);
+  private java.util.concurrent.CompletionStage lambda$openWorldLoadBundledResourcePack$15(java.lang.Throwable);
+  private static java.lang.Boolean lambda$openWorldLoadBundledResourcePack$14(java.lang.Void);
+  private static void lambda$openWorldCheckWorldStemCompatibility$13(net.minecraft.server.WorldStem, net.minecraft.world.level.storage.LevelStorageSource$LevelStorageAccess, java.lang.Runnable);
+  private void lambda$openWorldCheckWorldStemCompatibility$12(boolean, net.minecraft.server.WorldStem, net.minecraft.world.level.storage.LevelStorageSource$LevelStorageAccess, net.minecraft.server.packs.repository.PackRepository, java.lang.Runnable);
+  private void lambda$openWorldLoadLevelStem$11(net.minecraft.world.level.storage.LevelStorageSource$LevelStorageAccess, com.mojang.serialization.Dynamic, java.lang.Runnable);
+  private static void lambda$openWorldLoadLevelStem$10(net.minecraft.world.level.storage.LevelStorageSource$LevelStorageAccess, java.lang.Runnable);
+  private void lambda$openWorldCheckVersionCompatibility$9(net.minecraft.world.level.storage.LevelStorageSource$LevelStorageAccess, com.mojang.serialization.Dynamic, java.lang.Runnable, boolean, boolean);
+  private static void lambda$openWorldCheckVersionCompatibility$8(net.minecraft.world.level.storage.LevelStorageSource$LevelStorageAccess, java.lang.Runnable);
+  private void lambda$openWorldLoadLevelData$7(net.minecraft.world.level.storage.LevelStorageSource$LevelStorageAccess, java.lang.Runnable, boolean);
+  private static void lambda$confirmWorldCreation$6(java.lang.Runnable, net.minecraft.client.Minecraft, net.minecraft.client.gui.screens.worldselection.CreateWorldScreen, boolean);
+  private static void lambda$askForBackup$5(net.minecraft.world.level.storage.LevelStorageSource$LevelStorageAccess, java.lang.Runnable, boolean, boolean);
+  private static com.mojang.datafixers.util.Pair lambda$recreateWorldData$4(net.minecraft.server.packs.resources.CloseableResourceManager, net.minecraft.server.ReloadableServerResources, net.minecraft.core.LayeredRegistryAccess, net.minecraft.client.gui.screens.worldselection.WorldOpenFlows$1Data);
+  private static net.minecraft.server.WorldLoader$DataLoadOutput lambda$recreateWorldData$3(com.mojang.serialization.Dynamic, net.minecraft.server.WorldLoader$DataLoadContext);
+  private static net.minecraft.server.WorldLoader$DataLoadOutput lambda$loadWorldStem$2(com.mojang.serialization.Dynamic, net.minecraft.server.WorldLoader$DataLoadContext);
+  private void lambda$createWorldAccess$1();
+  private static net.minecraft.server.WorldLoader$DataLoadOutput lambda$createFreshLevel$0(java.util.function.Function, net.minecraft.world.level.LevelSettings, net.minecraft.world.level.levelgen.WorldOptions, net.minecraft.server.WorldLoader$DataLoadContext);
+  static {};
+}

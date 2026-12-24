@@ -1,0 +1,60 @@
+  ↓ https://piston-meta.mojang.com/v1/packages/4d5135cf09ae5cffc9af649d7a5ab24934ebca7b/1.21.11.json
+ [1m[92m✓[23;0m Completed [4mdownloadJson[23;0m in 0.36s
+[1m*** Started working on [4mdownloadServer[23;0m[23;0m
+[1m*** Started working on [4mdownloadClientMappings[23;0m[23;0m
+[1m*** Started working on [4mdownloadClient[23;0m[23;0m
+  ↓ https://piston-data.mojang.com/v1/objects/ba2df812c2d12e0219c489c4cd9a5e1f0760f5bd/client.jar
+  ↓ https://piston-data.mojang.com/v1/objects/031a68bebf55d824f66d6573d8c752f0e1bf232a/client.txt
+  ↓ https://piston-data.mojang.com/v1/objects/64bb6d763bed0a9f1d632ec347938594144943ed/server.jar
+ [1m[92m✓[23;0m Completed [4mdownloadClientMappings[23;0m in 0.48s
+[1m*** Started working on [4mmergeMappings[23;0m[23;0m
+ ↳ Running external tool net.neoforged.installertools:installertools:4.0.7:fatjar
+ [1m[92m✓[23;0m Completed [4mdownloadClient[23;0m in 0.97s
+ [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 1.26s
+[1m*** Started working on [4mextractServer[23;0m[23;0m
+ ↳ Running external tool net.neoforged.installertools:installertools:4.0.7:fatjar
+ [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 0.65s
+ [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 2.92s
+[1m*** Started working on [4mstripClient[23;0m[23;0m
+[1m*** Started working on [4mstripServer[23;0m[23;0m
+ [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 3.00s
+ [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 3.90s
+[1m*** Started working on [4mmerge[23;0m[23;0m
+ ↳ Running external tool net.neoforged:mergetool:2.0.7:fatjar
+ [1m[92m✓[23;0m Completed [4mmerge[23;0m in 3.65s
+[1m*** Started working on [4mrename[23;0m[23;0m
+ ↳ Running external tool net.neoforged:AutoRenamingTool:2.0.17:all
+ [1m[92m✓[23;0m Completed [4mrename[23;0m in 7.34s
+[1m*** Started working on [4mbinaryPatch[23;0m[23;0m
+  [33mWARNING: [23;0mnet.neoforged.installertools:binarypatcher:4.0.6:fatjar is not present in the artifact manifest
+ ↳ Running external tool net.neoforged.installertools:binarypatcher:4.0.6:fatjar
+ [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 2.91s
+[1m*** Started working on [4mcopyUnpatchedClasses[23;0m[23;0m
+ [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 2.55s
+[1m*** Started working on [4mapplyDevTransforms[23;0m[23;0m
+ ↳ Running external tool net.neoforged.installertools:installertools:4.0.12:fatjar
+ [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 2.95s
+[1m*** Started working on [4mbinaryWithNeoForge[23;0m[23;0m
+ [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 5.41s
+Total runtime: 33.43s
+
+
+> Task :layerJava
+> Task :compileJava
+> Task :generateModMetadata
+> Task :layerResources UP-TO-DATE
+> Task :processResources
+> Task :classes
+> Task :jarJar NO-SOURCE
+> Task :jar
+> Task :assemble
+> Task :compileTestJava NO-SOURCE
+> Task :processTestResources NO-SOURCE
+> Task :testClasses UP-TO-DATE
+> Task :test NO-SOURCE
+> Task :check UP-TO-DATE
+> Task :build
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1798085294326.json
+
+BUILD SUCCESSFUL in 44s
+7 actionable tasks: 6 executed, 1 up-to-date

@@ -1,0 +1,60 @@
+ [1m[92m✓[23;0m Completed [4mdownloadServer[23;0m in 1.29s
+[1m*** Started working on [4mextractServer[23;0m[23;0m
+ ↳ Running external tool net.neoforged.installertools:installertools:2.1.2:fatjar
+ [1m[92m✓[23;0m Completed [4mextractServer[23;0m in 0.69s
+[1m*** Started working on [4mstripServer[23;0m[23;0m
+ [1m[92m✓[23;0m Completed [4mmergeMappings[23;0m in 4.07s
+ [1m[92m✓[23;0m Completed [4mstripServer[23;0m in 2.55s
+ [1m[92m✓[23;0m Completed [4mstripClient[23;0m in 3.77s
+[1m*** Started working on [4mmerge[23;0m[23;0m
+ ↳ Running external tool net.neoforged:mergetool:2.0.3:fatjar
+ [1m[92m✓[23;0m Completed [4mmerge[23;0m in 4.08s
+[1m*** Started working on [4mrename[23;0m[23;0m
+  [33mWARNING: [23;0morg.ow2.asm:asm:9.6 is not present in the artifact manifest
+ ↳ Running external tool net.neoforged:AutoRenamingTool:2.0.8:all
+ [1m[92m✓[23;0m Completed [4mrename[23;0m in 6.04s
+[1m*** Started working on [4mbinaryPatch[23;0m[23;0m
+  [33mWARNING: [23;0mnet.neoforged.installertools:binarypatcher:2.1.2:fatjar is not present in the artifact manifest
+ ↳ Running external tool net.neoforged.installertools:binarypatcher:2.1.2:fatjar
+ [1m[92m✓[23;0m Completed [4mbinaryPatch[23;0m in 4.23s
+[1m*** Started working on [4mcopyUnpatchedClasses[23;0m[23;0m
+ [1m[92m✓[23;0m Completed [4mcopyUnpatchedClasses[23;0m in 1.99s
+[1m*** Started working on [4mapplyDevTransforms[23;0m[23;0m
+ ↳ Running external tool net.neoforged.installertools:installertools:4.0.12:fatjar
+ [1m[92m✓[23;0m Completed [4mapplyDevTransforms[23;0m in 2.49s
+[1m*** Started working on [4mbinaryWithNeoForge[23;0m[23;0m
+ [1m[92m✓[23;0m Completed [4mbinaryWithNeoForge[23;0m in 6.28s
+Total runtime: 31.25s
+
+
+> Task :layerJava
+
+> Task :compileJava FAILED
+/home/runner/work/immortal-pet/immortal-pet/neoforge/build/layered/java/com/zacmods/immortalpetcollar/neoforge/Attachments.java:18: error: cannot find symbol
+		return AttachmentType.builder(() -> Boolean.TRUE).serialize(Codec.BOOL).sync(ByteBufCodecs.BOOL).build();
+		                                                                       ^
+  symbol:   method sync(StreamCodec<ByteBuf,Boolean>)
+  location: class Builder<Boolean>
+1 error
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1798085153470.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/immortal-pet/immortal-pet/neoforge/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileJava' (registered by plugin class 'org.gradle.api.plugins.JavaBasePlugin').
+> Compilation failed; see the compiler output below.
+  /home/runner/work/immortal-pet/immortal-pet/neoforge/build/layered/java/com/zacmods/immortalpetcollar/neoforge/Attachments.java:18: error: cannot find symbol
+  		return AttachmentType.builder(() -> Boolean.TRUE).serialize(Codec.BOOL).sync(ByteBufCodecs.BOOL).build();
+  		                                                                       ^
+    symbol:   method sync(StreamCodec<ByteBuf,Boolean>)
+    location: class Builder<Boolean>
+  1 error
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+
+BUILD FAILED in 37s
+3 actionable tasks: 3 executed

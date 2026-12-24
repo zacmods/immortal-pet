@@ -1,0 +1,17 @@
+fabric 1.21.11 on commit dfd8443d06ec4b5e4544879e34a867ade571bb37: build failure
+/home/runner/work/immortal-pet/immortal-pet/fabric/src/screenshots/java/com/zacmods/immortalpetcollar/screenshots/CollarScreenshots.java:138: error: no suitable method found for grab(File,String,RenderTarget,(message)->{ })
+		steps.add(new Step(60, () -> Screenshot.grab(client.gameDirectory, "collar_" + name + ".png", client.getMainRenderTarget(), message -> {
+		                                       ^
+    method Screenshot.grab(File,RenderTarget,Consumer<Component>) is not applicable
+      (actual and formal argument lists differ in length)
+--
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileScreenshotsJava' (registered by plugin class 'org.gradle.api.plugins.JavaBasePlugin').
+> Compilation failed; see the compiler output below.
+  /home/runner/work/immortal-pet/immortal-pet/fabric/src/screenshots/java/com/zacmods/immortalpetcollar/screenshots/CollarScreenshots.java:138: error: no suitable method found for grab(File,String,RenderTarget,(message)->{ })
+  		steps.add(new Step(60, () -> Screenshot.grab(client.gameDirectory, "collar_" + name + ".png", client.getMainRenderTarget(), message -> {
+  		                                       ^
+      method Screenshot.grab(File,RenderTarget,Consumer<Component>) is not applicable
+        (actual and formal argument lists differ in length)

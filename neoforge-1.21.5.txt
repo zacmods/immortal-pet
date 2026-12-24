@@ -1,0 +1,17 @@
+neoforge 1.21.5 on commit dfd8443d06ec4b5e4544879e34a867ade571bb37: build failure
+/home/runner/work/immortal-pet/immortal-pet/neoforge/build/layered/java/com/zacmods/immortalpetcollar/neoforge/Attachments.java:18: error: cannot find symbol
+		return AttachmentType.builder(() -> Boolean.TRUE).serialize(Codec.BOOL).sync(ByteBufCodecs.BOOL).build();
+		                                                                       ^
+  symbol:   method sync(StreamCodec<ByteBuf,Boolean>)
+  location: class Builder<Boolean>
+--
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileJava' (registered by plugin class 'org.gradle.api.plugins.JavaBasePlugin').
+> Compilation failed; see the compiler output below.
+  /home/runner/work/immortal-pet/immortal-pet/neoforge/build/layered/java/com/zacmods/immortalpetcollar/neoforge/Attachments.java:18: error: cannot find symbol
+  		return AttachmentType.builder(() -> Boolean.TRUE).serialize(Codec.BOOL).sync(ByteBufCodecs.BOOL).build();
+  		                                                                       ^
+    symbol:   method sync(StreamCodec<ByteBuf,Boolean>)
+    location: class Builder<Boolean>

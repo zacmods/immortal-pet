@@ -1,0 +1,6 @@
+neoforge 26.4 on commit dfd8443d06ec4b5e4544879e34a867ade571bb37: build success
+/home/runner/work/immortal-pet/immortal-pet/neoforge/build/layered/java/com/zacmods/immortalpetcollar/neoforge/PetCollarNeoForge.java:35: warning: [removal] <T>create(Registry<T>,String) in DeferredRegister has been deprecated and marked for removal
+	private static final DeferredRegister<AttachmentType<?>> ATTACHMENTS = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, PetCollar.MOD_ID);
+	                                                                                       ^
+  where T is a type-variable:
+    T extends Object declared in method <T>create(Registry<T>,String)
