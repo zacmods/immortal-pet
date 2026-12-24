@@ -57,6 +57,8 @@ def generateModMetadata = tasks.register('generateModMetadata', ProcessResources
 			mod_version            : project.version.toString(),
 			minecraft_version_range: v.minecraft_version_range,
 			neo_version_range      : v.neo_version_range,
+			// NeoForge for 1.21.x calls the mod's picture logoFile; 26.x calls it iconFile and warns about the old name.
+			icon_key               : v.icon_key ?: 'iconFile',
 	]
 	inputs.properties replaceProperties
 	expand replaceProperties

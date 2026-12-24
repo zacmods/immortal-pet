@@ -1,3 +1,6 @@
+# NeoForge for 1.21.4 and older won't load a mod without these two lines; later versions don't mind them.
+modLoader="javafml"
+loaderVersion="[1,)"
 license="MIT"
 
 [[mods]]
@@ -5,7 +8,7 @@ modId="${mod_id}"
 version="${mod_version}"
 displayName="Immortal Pet Collar"
 authors="ZacMods"
-iconFile="assets/zacs_immortal_pet_collar/icon.png"
+${icon_key}="assets/zacs_immortal_pet_collar/icon.png"
 description='''A collar that keeps your pet alive. It takes half damage, never drops below half a heart, and comes to you when it's badly hurt.'''
 
 [[mixins]]
