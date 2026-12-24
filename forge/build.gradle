@@ -59,7 +59,9 @@ def packMin = v.min_format ?: v.pack_format
 def packMax = v.max_format ?: v.pack_format
 def packFields = v.pack_style == 'single'
 		? "\"pack_format\": ${v.pack_format},\n\t\t\"supported_formats\": [${packMin}, ${packMax}]"
-		: "\"min_format\": ${packMin},\n\t\t\"max_format\": ${packMax}"
+		: "\"min_format\": ${packMin},\n\t\t\"max_format\": ${packMax}" +
+			// A range that starts below 82 must also list supported_formats up to 81, for the older pack reader.
+			((packMin as int) < 82 ? ",\n\t\t\"supported_formats\": [${packMin}, 81]" : "")
 
 processResources {
 	def replaceProperties = [

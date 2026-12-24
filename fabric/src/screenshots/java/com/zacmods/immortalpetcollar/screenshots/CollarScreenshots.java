@@ -5,11 +5,14 @@ import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
+import java.lang.reflect.Method;
+import java.util.function.Consumer;
 import java.util.function.Function;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
 import net.minecraft.core.UUIDUtil;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -97,7 +100,7 @@ public final class CollarScreenshots implements ClientModInitializer {
 		lineUp(client, "cats", 1, 1.3, "cat", "-", "cat", "CollarColor:14b", "cat", "CollarColor:11b", "cat", "CollarColor:4b", "cat", "CollarColor:15b");
 		lineUp(client, "horses", 2, 2.6, "horse", "-", "horse", "", "donkey", "", "mule", "");
 		lineUp(client, "llamas", 3, 2.2, "llama", "-", "llama", "", "trader_llama", "");
-		lineUp(client, "parrots", 4, 0.9, "parrot", "-,Variant:0", "parrot", "Variant:0", "parrot", "Variant:1", "parrot", "Variant:3", "parrot", "Variant:4");
+		lineUp(client, "parrots", 4, 0.9, "parrot", "-Variant:0", "parrot", "Variant:0", "parrot", "Variant:1", "parrot", "Variant:3", "parrot", "Variant:4");
 		lineUp(client, "babies", 5, 1.5, "wolf", "Age:-24000", "cat", "Age:-24000", "horse", "Age:-24000", "donkey", "Age:-24000", "llama", "Age:-24000");
 
 		steps.add(new Step(20, () -> {
@@ -135,8 +138,40 @@ public final class CollarScreenshots implements ClientModInitializer {
 
 			command("tp @p " + rowX + " " + y + " " + z + " 0 5");
 		}));
-		steps.add(new Step(60, () -> Screenshot.grab(client.gameDirectory, "collar_" + name + ".png", client.getMainRenderTarget(), message -> {
-		})));
+		steps.add(new Step(60, () -> screenshot(client, "collar_" + name + ".png")));
+	}
+
+	/**
+	 * Saves a picture of the screen in screenshots/. Minecraft 1.21.6 added a "downscale" number to the method,
+	 * so it's found by its parameters rather than called directly.
+	 */
+	private void screenshot(Minecraft client, String name) {
+		Consumer<Component> ignore = message -> {
+		};
+
+		try {
+			for (Method method : Screenshot.class.getMethods()) {
+				Class<?>[] types = method.getParameterTypes();
+
+				if (!method.getName().equals("grab") || types.length < 4 || types[1] != String.class) {
+					continue;
+				}
+
+				if (types.length == 4) {
+					method.invoke(null, client.gameDirectory, name, client.getMainRenderTarget(), ignore);
+				} else if (types.length == 5 && types[3] == int.class) {
+					method.invoke(null, client.gameDirectory, name, client.getMainRenderTarget(), 1, ignore);
+				} else {
+					continue;
+				}
+
+				return;
+			}
+
+			fail("no screenshot method found for " + name);
+		} catch (ReflectiveOperationException e) {
+			fail("taking " + name + " threw " + e);
+		}
 	}
 
 	private void checkPutOn(Minecraft client) {
