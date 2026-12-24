@@ -54,11 +54,11 @@ jobs:
         continue-on-error: true
         run: |
           set -o pipefail
-          for attempt in 1 2 3; do
+          for attempt in 1 2 3 4; do
             if ./gradlew -p "$LOADER" build -Pmc="$MC" --console=plain 2>&1 | tee build.log; then exit 0; fi
             if grep -q "Compilation failed" build.log; then echo "Code error - not retrying."; exit 1; fi
-            echo "Build attempt $attempt failed; waiting 60 seconds before retrying..."
-            sleep 60
+            echo "Build attempt $attempt failed; waiting $((attempt * 60)) seconds before retrying..."
+            sleep $((attempt * 60))
           done
           exit 1
 

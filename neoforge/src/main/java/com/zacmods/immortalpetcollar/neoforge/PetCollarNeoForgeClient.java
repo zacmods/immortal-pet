@@ -2,6 +2,8 @@ package com.zacmods.immortalpetcollar.neoforge;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
+import net.minecraft.client.renderer.entity.LivingEntityRenderer;
+import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.world.entity.EntityType;
 
 import net.neoforged.api.distmarker.Dist;
@@ -27,7 +29,11 @@ public final class PetCollarNeoForgeClient {
 		for (EntityType<?> type : CollarLayer.TEXTURES.keySet()) {
 			// Raw, because the renderer's type parameters differ between Minecraft versions.
 			Object renderer = event.getRenderer((EntityType) type);
-			CollarLayer.addTo(type, renderer);
+			RenderLayer layer = CollarLayer.create(type, renderer);
+
+			if (layer != null) {
+				((LivingEntityRenderer) renderer).addLayer(layer); // public on NeoForge and Forge
+			}
 		}
 	}
 

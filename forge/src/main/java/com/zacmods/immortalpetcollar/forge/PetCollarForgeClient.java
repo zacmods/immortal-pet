@@ -5,6 +5,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.client.renderer.entity.LivingEntityRenderer;
+import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.world.entity.EntityType;
 
 import net.minecraftforge.client.event.EntityRenderersEvent;
@@ -39,7 +41,11 @@ final class PetCollarForgeClient {
 		for (EntityType<?> type : CollarLayer.TEXTURES.keySet()) {
 			// Raw, because the renderer's type parameters differ between Minecraft versions.
 			Object renderer = event.getEntityRenderer((EntityType) type);
-			CollarLayer.addTo(type, renderer);
+			RenderLayer layer = CollarLayer.create(type, renderer);
+
+			if (layer != null) {
+				((LivingEntityRenderer) renderer).addLayer(layer); // public on NeoForge and Forge
+			}
 		}
 	}
 

@@ -53,7 +53,8 @@ public class CollarLayer<S extends LivingEntityRenderState, M extends EntityMode
 
 	/**
 	 * The collar layer for an animal's renderer, or null if it isn't one of the animals listed above. The renderer
-	 * is an Object because its type parameters differ between Minecraft versions; the loaders just pass it on.
+	 * is an Object because its type parameters differ between Minecraft versions. Each loader adds the layer
+	 * its own way.
 	 */
 	@SuppressWarnings({"unchecked", "rawtypes"})
 	public static @Nullable RenderLayer<?, ?> create(EntityType<?> type, Object renderer) {
@@ -61,15 +62,6 @@ public class CollarLayer<S extends LivingEntityRenderState, M extends EntityMode
 		return animal != null && renderer instanceof LivingEntityRenderer living ? new CollarLayer(living, animal) : null;
 	}
 
-	/** Adds the collar to an animal's renderer, if it's one of the animals listed above. */
-	@SuppressWarnings({"unchecked", "rawtypes"})
-	public static void addTo(EntityType<?> type, Object renderer) {
-		RenderLayer layer = create(type, renderer);
-
-		if (layer != null) {
-			((LivingEntityRenderer) renderer).addLayer(layer);
-		}
-	}
 
 	@Override
 	public void submit(PoseStack pose, SubmitNodeCollector collector, int light, S state, float yRot, float xRot) {

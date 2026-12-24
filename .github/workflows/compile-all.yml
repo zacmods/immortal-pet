@@ -37,10 +37,11 @@ jobs:
           mkdir -p out
           for mc in $VERSIONS; do
             ok=failure
-            for attempt in 1 2; do
+            # Download servers (Maven Central especially) sometimes say "too many requests": wait longer each time.
+            for attempt in 1 2 3 4; do
               if ./gradlew -p "$LOADER" build -Pmc="$mc" --console=plain > "out/$LOADER-$mc-build.log" 2>&1; then ok=success; break; fi
-              grep -q "Compilation failed\|error:" "out/$LOADER-$mc-build.log" && break
-              sleep 30
+              grep -q "Compilation failed" "out/$LOADER-$mc-build.log" && break
+              sleep $((attempt * 60))
             done
             {
               echo "$LOADER $mc on commit $GITHUB_SHA: build $ok"
