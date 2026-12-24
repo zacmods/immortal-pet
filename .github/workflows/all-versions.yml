@@ -4,6 +4,7 @@
 # Each jar is attached to the run as an artifact named immortal-pet-collar-<loader>-<minecraft version>.
 # A short report for all of them is pushed to the ci/loaders branch.
 # Commits with [build only] in the message skip this; compile-all.yml just compiles them (much quicker).
+# [only neoforge-1.21.3 forge-26.4] in a commit message tests just those.
 
 name: All loaders and versions
 on: [push, workflow_dispatch]
@@ -15,16 +16,38 @@ env:
   MOD_ID: zacs_immortal_pet_collar
 
 jobs:
-  build:
+  plan:
     # Commits marked [build only] are only compiled, by compile-all.yml.
     if: ${{ !contains(github.event.head_commit.message, '[build only]') }}
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - name: Choose what to test
+        id: plan
+        env:
+          MESSAGE: ${{ github.event.head_commit.message }}
+        # Everything, unless the commit message says e.g. [only neoforge-1.21.3 forge-26.4] to re-test a few.
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os, re
+          loaders = ['fabric', 'neoforge', 'forge']
+          versions = ['1.21.1', '1.21.3', '1.21.4', '1.21.5', '1.21.8', '1.21.10', '1.21.11', '26.1', '26.2', '26.3', '26.4']
+          every = [{'loader': l, 'mc': v} for l in loaders for v in versions]
+          found = re.search(r'\[only ([^\]]+)\]', os.environ.get('MESSAGE', ''))
+          if found:
+              wanted = set(found.group(1).split())
+              every = [e for e in every if e['loader'] + '-' + e['mc'] in wanted]
+          print('matrix=' + json.dumps({'include': every}))
+          PY
+
+  build:
+    needs: plan
     # The newest image: its graphics driver is one Minecraft 26.4.1 accepts on a virtual display.
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
-      matrix:
-        loader: [fabric, neoforge, forge]
-        mc: ['1.21.1', '1.21.3', '1.21.4', '1.21.5', '1.21.8', '1.21.10', '1.21.11', '26.1', '26.2', '26.3', '26.4']
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     env:
       LOADER: ${{ matrix.loader }}
       MC: ${{ matrix.mc }}
@@ -88,12 +111,14 @@ jobs:
 
       - name: Start a real server with the finished jar
         id: real
+        timeout-minutes: 20
         if: steps.build.outcome == 'success' && !contains(github.event.head_commit.message, '[build only]')
         continue-on-error: true
         run: bash ci/real-server.sh "$LOADER" "$MC" "$(ls "$LOADER"/build/libs/*[0-9].jar | head -1)"
 
       - name: Boot a dedicated server
         id: server
+        timeout-minutes: 20
         if: steps.build.outcome == 'success' && !contains(github.event.head_commit.message, '[build only]')
         continue-on-error: true
         run: |
@@ -115,6 +140,7 @@ jobs:
 
       - name: Boot a client to the title screen
         id: client
+        timeout-minutes: 20
         if: steps.build.outcome == 'success' && !contains(github.event.head_commit.message, '[build only]')
         continue-on-error: true
         env:
@@ -175,7 +201,7 @@ jobs:
 
   report:
     needs: build
-    if: always() && needs.build.result != 'skipped'
+    if: always() && needs.build.result != 'skipped' && needs.build.result != ''
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/download-artifact@v7

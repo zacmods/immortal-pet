@@ -60,11 +60,11 @@ cp "$JAR" mods/
 echo "eula=true" > eula.txt
 printf 'online-mode=false\nspawn-protection=0\n' > server.properties
 
-# The console reads commands from this pipe.
+# The console reads commands from this pipe. This script keeps both ends open (file 3), so writing a command
+# never waits, even if the server has already stopped.
 mkfifo console
-sleep infinity > console &
-HOLD=$!
-(timeout -k 30 900 "${START[@]}" < console > server.log 2>&1; echo "REAL-SERVER EXIT $?" >> server.log) &
+exec 3<> console
+(timeout -k 30 600 "${START[@]}" < console > server.log 2>&1; echo "REAL-SERVER EXIT $?" >> server.log) &
 
 for i in $(seq 1 420); do
 	grep -qE 'Done \([0-9.]+s\)|REAL-SERVER EXIT' server.log && break
@@ -72,11 +72,11 @@ for i in $(seq 1 420); do
 done
 
 # With nobody online, giving the collar answers "No player was found" if the item exists, "Unknown item" if not.
-echo "give @a $MOD_ID:pet_collar" > console
+echo "give @a $MOD_ID:pet_collar" >&3
 sleep 5
-echo "stop" > console
+echo "stop" >&3
 for i in $(seq 1 30); do grep -q 'REAL-SERVER EXIT' server.log && break; sleep 2; done
-kill $HOLD 2>/dev/null
+exec 3>&-
 pkill -f "$DIR" 2>/dev/null || true
 
 cp server.log "$REPO/real-server.log"
