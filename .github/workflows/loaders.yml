@@ -1,0 +1,166 @@
+# Builds the NeoForge and Forge versions for every supported Minecraft version (8 jars), then starts each one
+# in a real dedicated server and a real client (on a virtual display) and fails if either crashes or reports a
+# mixin or data error for this mod.
+# Each jar is attached to the run as an artifact named immortal-pet-collar-<loader>-<minecraft version>.
+# A short report for all 8 is pushed to the ci/loaders branch.
+
+name: NeoForge and Forge
+on: [push, workflow_dispatch]
+
+permissions:
+  contents: write
+
+env:
+  MOD_ID: zacs_immortal_pet_collar
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        loader: [neoforge, forge]
+        mc: ['26.1', '26.2', '26.3', '26.4']
+    env:
+      LOADER: ${{ matrix.loader }}
+      MC: ${{ matrix.mc }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          java-version: '25'
+          distribution: 'microsoft'
+      - uses: gradle/actions/setup-gradle@v6
+      - name: Install a virtual display
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb mesa-utils libgl1-mesa-dri mesa-vulkan-drivers > /dev/null
+          chmod +x gradlew
+          mkdir -p out
+
+      # Retries if a download server is busy instead of failing outright. A code error stops right away.
+      - name: Build
+        id: build
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          for attempt in 1 2 3; do
+            if ./gradlew -p "$LOADER" build -Pmc="$MC" --console=plain 2>&1 | tee build.log; then exit 0; fi
+            if grep -q "Compilation failed" build.log; then echo "Code error - not retrying."; exit 1; fi
+            echo "Build attempt $attempt failed; waiting 60 seconds before retrying..."
+            sleep 60
+          done
+          exit 1
+
+      - name: Look up signatures listed in ci/probe-loaders.txt
+        if: always()
+        run: |
+          : > out/probe.txt
+          if [ -s ci/probe-loaders.txt ]; then
+            ./gradlew -p "$LOADER" -q --no-configuration-cache printClasspath -Pmc="$MC" > cp.txt 2>/dev/null || true
+            CP="$(tail -1 cp.txt)"
+            while read -r c; do
+              [ -z "$c" ] && continue
+              echo "=== $c" >> out/probe.txt
+              javap -cp "$CP" -p "$c" >> out/probe.txt 2>&1 || true
+            done < ci/probe-loaders.txt
+          fi
+
+      - name: Boot a dedicated server
+        id: server
+        if: steps.build.outcome == 'success'
+        continue-on-error: true
+        run: |
+          mkdir -p "$LOADER/run"
+          echo "eula=true" > "$LOADER/run/eula.txt"
+          printf 'online-mode=false\n' > "$LOADER/run/server.properties"
+          (timeout -k 30 900 ./gradlew -p "$LOADER" runServer -Pmc="$MC" --console=plain > server.log 2>&1; echo "BOOT-TEST EXIT $?" >> server.log) &
+          for i in $(seq 1 420); do
+            grep -qE 'Done \([0-9.]+s\)|BOOT-TEST EXIT' server.log && break
+            sleep 2
+          done
+          sleep 10
+          pkill -f 'runServer|devlaunch|bootstraplauncher|net.minecraftforge.bootstrap' || true
+          sleep 3
+          grep -qE 'Done \([0-9.]+s\)' server.log || { echo "Server never finished starting"; tail -80 server.log; exit 1; }
+          if grep -qE 'InvalidInjectionException|InvalidMixinException|MixinApplyError|MixinTransformerError|Mixin apply.*failed|Minecraft Crash Report|ModLoadingException|Loading errors encountered' server.log; then echo "Mixin error or crash"; exit 1; fi
+          if grep -E '/(ERROR|WARN)\]|\[(ERROR|WARN)\]' server.log | grep -F "$MOD_ID" | grep -qiE "fail|couldn|error|invalid|unknown|missing"; then echo "The game reported a problem with ${MOD_ID}"; exit 1; fi
+          echo "Server started cleanly with $MOD_ID"
+
+      - name: Boot a client to the title screen
+        id: client
+        if: steps.build.outcome == 'success'
+        continue-on-error: true
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          DISPLAY: ':99'
+        run: |
+          mkdir -p "$LOADER/run"
+          printf "onboardAccessibility:false\nnarrator:0\nsoundCategory_master:0.0\npreferredGraphicsBackend:opengl\npauseOnLostFocus:false\ntutorialStep:none\n" > "$LOADER/run/options.txt"
+          Xvfb :99 -screen 0 1280x720x24 > xvfb.log 2>&1 &
+          sleep 2
+          (timeout -k 30 900 ./gradlew -p "$LOADER" runClient -Pmc="$MC" --console=plain > client.log 2>&1; echo "BOOT-TEST EXIT $?" >> client.log) &
+          for i in $(seq 1 420); do
+            grep -qE 'Created: .*textures/atlas|BOOT-TEST EXIT' client.log && break
+            sleep 2
+          done
+          for i in $(seq 1 45); do grep -q 'BOOT-TEST EXIT' client.log && break; sleep 2; done
+          ALIVE=1; grep -q 'BOOT-TEST EXIT' client.log && ALIVE=0
+          pkill -f 'runClient|devlaunch|bootstraplauncher|net.minecraftforge.bootstrap' || true
+          sleep 3
+          grep -qE 'Created: .*textures/atlas' client.log || { echo "Client never finished loading resources"; tail -80 client.log; exit 1; }
+          if grep -qE 'InvalidInjectionException|InvalidMixinException|MixinApplyError|MixinTransformerError|Mixin apply.*failed|Minecraft Crash Report|ModLoadingException|Loading errors encountered' client.log; then echo "Mixin error or crash"; exit 1; fi
+          [ "$ALIVE" = 1 ] || { echo "Client exited on its own"; tail -80 client.log; exit 1; }
+          if grep -E '/(ERROR|WARN)\]|\[(ERROR|WARN)\]' client.log | grep -F "$MOD_ID" | grep -qiE "fail|couldn|error|invalid|unknown|missing"; then echo "The game reported a problem with ${MOD_ID}"; exit 1; fi
+          echo "Client loaded cleanly with $MOD_ID"
+
+      - name: Write report
+        if: always()
+        run: |
+          {
+            echo "$LOADER $MC on commit $GITHUB_SHA: build ${{ steps.build.outcome }}, server ${{ steps.server.outcome }}, client ${{ steps.client.outcome }}"
+            echo "---- build ----"
+            grep -E "error:|warning: \[|What went wrong|FAILURE|Could not" -A4 build.log | head -400 || true
+            for log in server client; do
+              [ -f $log.log ] || continue
+              echo "---- $log ----"
+              grep -E '/(ERROR|WARN)\]|\[(ERROR|WARN)\]|Exception|Caused by|Mixin|at net\.|at com\.zacmods|zacs_immortal_pet_collar' $log.log | grep -vE 'Could not find a valid server icon|You are running in offline mode|narrator|flite|Realms|OpenAL|SoundSystem' | head -200 || true
+            done
+          } > "out/$LOADER-$MC.txt"
+          tail -150 build.log > "out/$LOADER-$MC-build-tail.txt" 2>/dev/null || true
+          [ -f server.log ] && tail -120 server.log > "out/$LOADER-$MC-server-tail.txt"
+          [ -f client.log ] && tail -120 client.log > "out/$LOADER-$MC-client-tail.txt"
+          [ -s out/probe.txt ] && mv out/probe.txt "out/$LOADER-$MC-probe.txt" || rm -f out/probe.txt
+          ls -la "$LOADER/build/libs" > "out/$LOADER-$MC-libs.txt" 2>&1 || true
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: report-${{ matrix.loader }}-${{ matrix.mc }}
+          path: out/
+      - uses: actions/upload-artifact@v7
+        if: steps.build.outcome == 'success'
+        with:
+          name: immortal-pet-collar-${{ matrix.loader }}-${{ matrix.mc }}
+          path: ${{ matrix.loader }}/build/libs/*[0-9].jar
+      - name: Fail if anything failed
+        if: steps.build.outcome != 'success' || steps.server.outcome != 'success' || steps.client.outcome != 'success'
+        run: exit 1
+
+  report:
+    needs: build
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: report-*
+          path: out
+          merge-multiple: true
+      - name: Publish all reports to the ci/loaders branch
+        run: |
+          cd out
+          head -qn1 neoforge-26.?.txt forge-26.?.txt 2>/dev/null | grep -v '^$' > summary.txt || true
+          cat summary.txt
+          git init -q && git checkout -q -b ci/loaders && git add . \
+            && git -c user.name="ZacMods" -c user.email="zacmods@users.noreply.github.com" commit -qm "NeoForge/Forge reports for $GITHUB_SHA" \
+            && git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci/loaders

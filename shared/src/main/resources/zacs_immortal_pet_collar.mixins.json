@@ -1,0 +1,15 @@
+{
+	"required": true,
+	"package": "com.zacmods.immortalpetcollar.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"mixins": [
+		"LivingEntityMixin"
+	],
+	"client": [
+		"client.LivingEntityRendererMixin",
+		"client.LivingEntityRenderStateMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

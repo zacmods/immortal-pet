@@ -1,0 +1,26 @@
+license="MIT"
+
+[[mods]]
+modId="${mod_id}"
+version="${mod_version}"
+displayName="Immortal Pet Collar"
+authors="ZacMods"
+logoFile="assets/zacs_immortal_pet_collar/icon.png"
+description='''A collar that keeps your pet alive. It takes half damage, never drops below half a heart, and comes to you when it's badly hurt.'''
+
+[[mixins]]
+config="zacs_immortal_pet_collar.mixins.json"
+
+[[dependencies.${mod_id}]]
+    modId="neoforge"
+    type="required"
+    versionRange="${neo_version_range}"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="minecraft"
+    type="required"
+    versionRange="${minecraft_version_range}"
+    ordering="NONE"
+    side="BOTH"

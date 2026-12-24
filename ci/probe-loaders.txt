@@ -1,0 +1,2 @@
+net.minecraft.client.renderer.entity.layers.RenderLayer
+net.minecraft.world.entity.TamableAnimal

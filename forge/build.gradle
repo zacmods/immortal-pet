@@ -1,0 +1,102 @@
+// The Forge version of Immortal Pet Collar. Build it from the repository's main folder with:
+//   ./gradlew -p forge build -Pmc=26.4        (or 26.1, 26.2, 26.3)
+// The jar ends up in forge/build/libs. The Forge and Minecraft versions for each one are in versions/.
+// The game code is shared with the NeoForge version (../shared); the pictures, recipe and text come from the
+// Fabric version (../src/main/resources), so there is only one copy of each.
+
+plugins {
+	id 'java'
+	id 'net.minecraftforge.gradle' version '[7.0.17,8)'
+}
+
+def mc = providers.gradleProperty('mc').getOrElse('26.4')
+def versionFile = file("versions/${mc}.properties")
+if (!versionFile.exists()) {
+	throw new GradleException("No settings for Minecraft ${mc}: there is no forge/versions/${mc}.properties")
+}
+def v = new Properties()
+versionFile.withInputStream { v.load(it) }
+def mixinConfig = "${mod_id}.mixins.json"
+
+version = "${mod_version}+${mc}"
+group = 'com.zacmods'
+base.archivesName = 'immortal-pet-collar-forge'
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+sourceSets.main {
+	java {
+		srcDir '../shared/src/main/java'
+		srcDir "../shared/versions/${mc}/java"
+	}
+	resources {
+		srcDir '../shared/src/main/resources'
+	}
+}
+
+minecraft {
+	runs {
+		configureEach {
+			workingDir = layout.projectDirectory.dir('run')
+			// In the jar, Mixin finds the config through the manifest (below). Test runs need to be told.
+			args "--mixin.config=${mixinConfig}"
+		}
+
+		register('client')
+
+		register('server') {
+			args '--nogui'
+		}
+	}
+}
+
+repositories {
+	minecraft.mavenizer(it)
+	maven fg.forgeMaven
+	maven fg.minecraftLibsMaven
+	mavenCentral()
+}
+
+dependencies {
+	implementation minecraft.dependency("net.minecraftforge:forge:${v.minecraft_version}-${v.forge_version}")
+}
+
+processResources {
+	def replaceProperties = [
+			mod_id                 : mod_id,
+			mod_version            : project.version.toString(),
+			minecraft_version_range: v.minecraft_version_range,
+			forge_version_range    : v.forge_version_range,
+	]
+	inputs.properties replaceProperties
+	filesMatching('META-INF/mods.toml') {
+		expand replaceProperties
+	}
+
+	// Pictures, recipe and text from the Fabric version.
+	from('../src/main/resources') {
+		include 'assets/**', 'data/**'
+	}
+}
+
+jar {
+	manifest {
+		attributes['MixinConfigs'] = mixinConfig
+	}
+	from('../LICENSE') {
+		rename { "LICENSE_immortal-pet-collar" }
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.encoding = 'UTF-8'
+	options.release = 25
+}
+
+// Used by the build workflow to look up Minecraft and Forge signatures (javap) for development.
+def probeClasspath = sourceSets.main.compileClasspath
+tasks.register('printClasspath') {
+	doLast {
+		println probeClasspath.asPath
+	}
+}

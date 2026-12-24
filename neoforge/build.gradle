@@ -1,0 +1,96 @@
+// The NeoForge version of Immortal Pet Collar. Build it from the repository's main folder with:
+//   ./gradlew -p neoforge build -Pmc=26.4        (or 26.1, 26.2, 26.3)
+// The jar ends up in neoforge/build/libs. The NeoForge and Minecraft versions for each one are in versions/.
+// The game code is shared with the Forge version (../shared); the pictures, recipe and text come from the
+// Fabric version (../src/main/resources), so there is only one copy of each.
+
+plugins {
+	id 'java-library'
+	id 'net.neoforged.moddev' version '2.0.151'
+}
+
+def mc = providers.gradleProperty('mc').getOrElse('26.4')
+def versionFile = file("versions/${mc}.properties")
+if (!versionFile.exists()) {
+	throw new GradleException("No settings for Minecraft ${mc}: there is no neoforge/versions/${mc}.properties")
+}
+def v = new Properties()
+versionFile.withInputStream { v.load(it) }
+
+version = "${mod_version}+${mc}"
+group = 'com.zacmods'
+base.archivesName = 'immortal-pet-collar-neoforge'
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+sourceSets.main {
+	java {
+		srcDir '../shared/src/main/java'
+		srcDir "../shared/versions/${mc}/java"
+	}
+	resources {
+		srcDir '../shared/src/main/resources'
+	}
+}
+
+neoForge {
+	version = v.neo_version
+
+	runs {
+		client {
+			client()
+		}
+		server {
+			server()
+			programArgument '--nogui'
+		}
+	}
+
+	mods {
+		"${mod_id}" {
+			sourceSet(sourceSets.main)
+		}
+	}
+}
+
+// Fills in the version numbers in neoforge.mods.toml.
+def generateModMetadata = tasks.register('generateModMetadata', ProcessResources) {
+	def replaceProperties = [
+			mod_id                 : mod_id,
+			mod_version            : project.version.toString(),
+			minecraft_version_range: v.minecraft_version_range,
+			neo_version_range      : v.neo_version_range,
+	]
+	inputs.properties replaceProperties
+	expand replaceProperties
+	from 'src/main/templates'
+	into 'build/generated/sources/modMetadata'
+}
+sourceSets.main.resources.srcDir generateModMetadata
+neoForge.ideSyncTask generateModMetadata
+
+processResources {
+	// Pictures, recipe and text from the Fabric version.
+	from('../src/main/resources') {
+		include 'assets/**', 'data/**'
+	}
+}
+
+jar {
+	from('../LICENSE') {
+		rename { "LICENSE_immortal-pet-collar" }
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.encoding = 'UTF-8'
+	options.release = 25
+}
+
+// Used by the build workflow to look up Minecraft and NeoForge signatures (javap) for development.
+def probeClasspath = sourceSets.main.compileClasspath
+tasks.register('printClasspath') {
+	doLast {
+		println probeClasspath.asPath
+	}
+}
