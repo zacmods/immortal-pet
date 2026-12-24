@@ -39,7 +39,9 @@ jobs:
             ok=failure
             # Download servers (Maven Central especially) sometimes say "too many requests": wait longer each time.
             for attempt in 1 2 3 4; do
-              if ./gradlew -p "$LOADER" build -Pmc="$mc" --console=plain > "out/$LOADER-$mc-build.log" 2>&1; then ok=success; break; fi
+              # Fabric 1.21.x also compiles the in-game check (fabric/src/screenshots).
+              extra=""; [ "$LOADER" = fabric ] && case "$mc" in 1.21.*) extra=screenshotsClasses ;; esac
+              if ./gradlew -p "$LOADER" build $extra -Pmc="$mc" --console=plain > "out/$LOADER-$mc-build.log" 2>&1; then ok=success; break; fi
               grep -q "Compilation failed" "out/$LOADER-$mc-build.log" && break
               sleep $((attempt * 60))
             done

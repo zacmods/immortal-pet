@@ -45,6 +45,35 @@ dependencies {
 	}
 }
 
+// The in-game check (src/screenshots): a small client mod that's only used by CI, never part of the jar.
+// ./gradlew -p fabric runScreenshots -Pmc=1.21.1 opens the world saves/collartest straight away, checks the
+// collar, photographs collared pets and closes the game. See .github/workflows/screenshots.yml.
+sourceSets {
+	screenshots {
+		compileClasspath += sourceSets.main.compileClasspath + sourceSets.main.output
+		runtimeClasspath += sourceSets.main.runtimeClasspath + sourceSets.main.output
+	}
+}
+
+loom {
+	mods {
+		"${mod_id}" {
+			sourceSet sourceSets.main
+		}
+		collar_screenshots {
+			sourceSet sourceSets.screenshots
+		}
+	}
+
+	runs {
+		screenshots {
+			client()
+			source sourceSets.screenshots
+			programArgs '--quickPlaySingleplayer', 'collartest', '--width', '1280', '--height', '720'
+		}
+	}
+}
+
 processResources {
 	def replaceProperties = [
 			version  : project.version.toString(),

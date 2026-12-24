@@ -1,0 +1,16 @@
+{
+	"schemaVersion": 1,
+	"id": "collar_screenshots",
+	"version": "1.0.0",
+	"name": "Immortal Pet Collar in-game check",
+	"description": "Only for CI: checks the collar in a real game and photographs collared pets. Not part of the mod.",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"com.zacmods.immortalpetcollar.screenshots.CollarScreenshots"
+		]
+	},
+	"depends": {
+		"zacs_immortal_pet_collar": "*"
+	}
+}

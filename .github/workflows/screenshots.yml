@@ -1,0 +1,112 @@
+# Checks the collar in a real game on every Minecraft 1.21.x version (Fabric) and photographs collared pets.
+# Runs when a commit message has [screens] in it, or by hand from the Actions tab.
+#
+# For each version: a development server makes a flat world, then the game opens that world with the in-game
+# check (fabric/src/screenshots) on a virtual display. The check puts a collar on a dog through the same code
+# a right-click goes through, hurts it, uses /kill and drops it into the void, then photographs each kind of pet.
+# Results and pictures go to the ci/screens-all branch, one folder per version.
+
+name: In-game check and screenshots
+on: [push, workflow_dispatch]
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[screens]')
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        mc: ['1.21.1', '1.21.3', '1.21.4', '1.21.5', '1.21.8', '1.21.10', '1.21.11']
+    env:
+      MC: ${{ matrix.mc }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          java-version: |
+            21
+            25
+          distribution: 'microsoft'
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-read-only: false
+      - name: Install a virtual display
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb mesa-utils libgl1-mesa-dri > /dev/null
+          chmod +x gradlew
+          mkdir -p out fabric/run
+
+      - name: Make a flat test world
+        run: |
+          for attempt in 1 2 3; do ./gradlew -p fabric screenshotsClasses -Pmc="$MC" --console=plain -q && break; sleep $((attempt * 60)); done
+          cd fabric/run
+          echo "eula=true" > eula.txt
+          printf 'online-mode=false\nlevel-type=minecraft\\:flat\ngamemode=creative\ndifficulty=peaceful\ngenerate-structures=false\nspawn-protection=0\nlevel-name=world\n' > server.properties
+          cd ../..
+          (timeout -k 30 600 ./gradlew -p fabric runServer -Pmc="$MC" --console=plain > server.log 2>&1; echo "EXIT $?" >> server.log) &
+          for i in $(seq 1 280); do grep -qE 'Done \([0-9.]+s\)|EXIT' server.log && break; sleep 2; done
+          sleep 5
+          # Stopping on a signal makes the server save the world first.
+          pkill -f 'devlaunchinjector|KnotServer' || true
+          for i in $(seq 1 30); do grep -q 'EXIT' server.log && break; sleep 2; done
+          grep -qE 'Done \([0-9.]+s\)' server.log || { tail -60 server.log; exit 1; }
+          mkdir -p fabric/run/saves
+          rm -rf fabric/run/saves/collartest
+          cp -r fabric/run/world fabric/run/saves/collartest
+          ls fabric/run/saves/collartest
+
+      - name: Check the collar in the game and take pictures
+        id: check
+        continue-on-error: true
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+          DISPLAY: ':99'
+        run: |
+          printf "onboardAccessibility:false\nnarrator:0\nsoundCategory_master:0.0\npauseOnLostFocus:false\ntutorialStep:none\nrenderDistance:8\n" > fabric/run/options.txt
+          Xvfb :99 -screen 0 1280x720x24 > xvfb.log 2>&1 &
+          sleep 2
+          timeout -k 30 1200 ./gradlew -p fabric runScreenshots -Pmc="$MC" --console=plain > client.log 2>&1 || true
+          grep -E 'COLLAR|Exception|Caused by|Mixin|zacs_immortal_pet_collar' client.log | head -60 || true
+          grep -q 'COLLAR SCREENSHOTS DONE' client.log || { echo "The check didn't finish"; tail -80 client.log; exit 1; }
+          grep -q 'COLLAR CHECK PASSED' client.log || { echo "The collar didn't behave as it should"; exit 1; }
+
+      - name: Collect the results
+        if: always()
+        run: |
+          mkdir -p "out/$MC"
+          cp fabric/run/collar-check.txt "out/$MC/" 2>/dev/null || echo "no results file" > "out/$MC/collar-check.txt"
+          cp fabric/run/screenshots/collar_*.png "out/$MC/" 2>/dev/null || true
+          grep -E 'COLLAR|Exception|Caused by|ERROR\]|zacs_immortal_pet_collar' client.log 2>/dev/null | head -150 > "out/$MC/client.txt" || true
+          tail -100 client.log > "out/$MC/client-tail.txt" 2>/dev/null || true
+          ls -la "out/$MC"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: screens-${{ matrix.mc }}
+          path: out/
+      - name: Fail if the check failed
+        if: steps.check.outcome != 'success'
+        run: exit 1
+
+  publish:
+    needs: check
+    if: always() && needs.check.result != 'skipped'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: screens-*
+          path: out
+          merge-multiple: true
+      - name: Publish to the ci/screens-all branch
+        run: |
+          cd out
+          for d in $(ls -d */ | sort -V); do echo "${d%/}: $(head -1 "$d/collar-check.txt")"; done > summary.txt
+          cat summary.txt
+          git init -q && git checkout -q -b ci/screens-all && git add . \
+            && git -c user.name="ZacMods" -c user.email="zacmods@users.noreply.github.com" commit -qm "In-game check for $GITHUB_SHA" \
+            && git push -fq "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci/screens-all
