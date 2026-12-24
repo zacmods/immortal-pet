@@ -41,6 +41,11 @@ neoForge {
 	runs {
 		client {
 			client()
+			// On GitHub's machines (no graphics card), let Minecraft 26.4.1+ draw with the software Vulkan driver.
+			// Only for test runs there; it isn't part of the jar.
+			if (providers.environmentVariable('CI').isPresent()) {
+				systemProperty 'renderpearl.vulkan.allowcpudevice', 'true'
+			}
 		}
 		server {
 			server()
