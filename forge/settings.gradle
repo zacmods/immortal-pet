@@ -1,3 +1,14 @@
+pluginManagement {
+	repositories {
+		// Google's copy of Maven Central, asked first: Maven Central often turns CI machines away ("too many requests").
+		maven {
+			name = 'Maven Central (Google mirror)'
+			url = 'https://maven-central.storage-download.googleapis.com/maven2/'
+		}
+		gradlePluginPortal()
+	}
+}
+
 plugins {
 	id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
 }
