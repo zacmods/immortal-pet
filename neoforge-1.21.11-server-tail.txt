@@ -1,0 +1,120 @@
+> Task :layerJava UP-TO-DATE
+> Task :compileJava UP-TO-DATE
+> Task :generateModMetadata UP-TO-DATE
+> Task :layerResources UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+
+> Task :downloadAssets
+Loaded 127 artifacts from /home/runner/work/immortal-pet/immortal-pet/neoforge/build/tmp/downloadAssets/nfrt_artifact_manifest.properties
+Downloading asset index 29
+Using Minecraft asset root: /home/runner/.gradle/caches/neoformruntime/assets
+  ↓ https://piston-meta.mojang.com/v1/packages/8506eefcca7fa2cb44c4b5cb34f9ddb32611df6a/29.json
+100/4593 downloads
+200/4593 downloads
+300/4593 downloads
+400/4593 downloads
+500/4593 downloads
+600/4593 downloads
+700/4593 downloads
+800/4593 downloads
+900/4593 downloads
+1000/4593 downloads
+1100/4593 downloads
+1200/4593 downloads
+1300/4593 downloads
+1400/4593 downloads
+1500/4593 downloads
+1600/4593 downloads
+1700/4593 downloads
+1800/4593 downloads
+1900/4593 downloads
+2000/4593 downloads
+2100/4593 downloads
+2200/4593 downloads
+2300/4593 downloads
+2400/4593 downloads
+2500/4593 downloads
+2600/4593 downloads
+2700/4593 downloads
+2800/4593 downloads
+2900/4593 downloads
+3000/4593 downloads
+3100/4593 downloads
+3200/4593 downloads
+3300/4593 downloads
+3400/4593 downloads
+3500/4593 downloads
+3600/4593 downloads
+3700/4593 downloads
+3800/4593 downloads
+3900/4593 downloads
+4000/4593 downloads
+4100/4593 downloads
+4200/4593 downloads
+4300/4593 downloads
+4400/4593 downloads
+4500/4593 downloads
+Downloaded 4593 files with a total size of 434 MiB
+
+> Task :prepareServerRun
+
+> Task :runServer
+2026-12-24T06:41:07.304150539Z main WARN Advanced terminal features are not available in this environment
+[06:41:07] [main/INFO] [ne.ne.fm.st.Entrypoint/]: JVM Uptime at startup: 151ms
+[06:41:07] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Starting FancyModLoader version 10.0.36 (DEDICATED_SERVER in DEV)
+[06:41:07] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Game directory: /home/runner/work/immortal-pet/immortal-pet/neoforge/run
+[06:41:07] [main/INFO] [ne.ne.fm.lo.EarlyServiceDiscovery/]: Found 2 early service jars (out of 90) in 19ms
+[06:41:07] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Loading FML Early Services:
+[06:41:07] [main/INFO] [ne.ne.fm.lo.FMLLoader/]:  - /home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/loader/10.0.36/f72ab4d3e755fe736829883d90430a281527aca/loader-10.0.36.jar
+[06:41:07] [main/INFO] [ne.ne.fm.lo.FMLLoader/]:  - /home/runner/.gradle/caches/modules-2/files-2.1/net.neoforged.fancymodloader/earlydisplay/10.0.36/dbd0e11d545443f602addede111c39d9639708f9/earlydisplay-10.0.36.jar
+[06:41:07] [main/INFO] [ne.ne.fm.lo.ImmediateWindowHandler/]: Not loading early display in headless mode.
+[06:41:07] [main/INFO] [ne.ne.fm.lo.mo.lo.GameLocator/]: Detected a joined NeoForge and Minecraft configuration. Applying filtering...
+[06:41:07] [main/INFO] [ne.ne.fm.lo.mo.lo.InDevFolderLocator/CORE]: Got mod coordinates zacs_immortal_pet_collar%%/home/runner/work/immortal-pet/immortal-pet/neoforge/build/classes/java/main:zacs_immortal_pet_collar%%/home/runner/work/immortal-pet/immortal-pet/neoforge/build/resources/main from env
+[06:41:07] [main/INFO] [ne.ne.fm.lo.mo.lo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[06:41:07] [main/INFO] [ne.ne.fm.lo.mo.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		Immortal Pet Collar 1.0.0+1.21.11 (zacs_immortal_pet_collar)
+		Minecraft 1.21.11 (minecraft)
+		NeoForge 21.11.48 (neoforge)
+[06:41:08] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.16.5+mixin.0.8.7/80fc3a9f592673cea87f4cd702f87991c6c9fe4d/sponge-mixin-0.16.5+mixin.0.8.7.jar Service=FML Env=SERVER
+[06:41:08] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Loading FML Plugins:
+[06:41:08] [main/INFO] [ne.ne.fm.lo.FMLLoader/]:  - /home/runner/work/immortal-pet/immortal-pet/neoforge/build/moddev/artifacts/neoforge-21.11.48.jar > net.neoforged.neoforge-coremods-21.11.48.jar
+[06:41:08] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Building game content classloader:
+ - minecraft (composite(filtered(jar(/home/runner/work/immortal-pet/immortal-pet/neoforge/build/moddev/artifacts/neoforge-21.11.48-client-extra-aka-minecraft-resources.jar)), filtered(jar(/home/runner/work/immortal-pet/immortal-pet/neoforge/build/moddev/artifacts/neoforge-21.11.48.jar))))
+ - mixinextras.neoforge (jar(/home/runner/work/immortal-pet/immortal-pet/neoforge/build/moddev/artifacts/neoforge-21.11.48.jar > mixinextras-neoforge-0.5.3.jar))
+ - neoforge (composite(filtered(jar(/home/runner/work/immortal-pet/immortal-pet/neoforge/build/moddev/artifacts/neoforge-21.11.48.jar))))
+ - net.neoforged.fml.generated (empty(VirtualJar/net.neoforged.fml.generated))
+ - zacs_immortal_pet_collar (composite(folder(/home/runner/work/immortal-pet/immortal-pet/neoforge/build/classes/java/main), folder(/home/runner/work/immortal-pet/immortal-pet/neoforge/build/resources/main)))
+[06:41:08] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Built game content classloader in 38ms
+[06:41:09] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.3).
+[06:41:16] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[06:41:16] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
+[06:41:16] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[06:41:16] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[06:41:16] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[06:41:16] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [waypoint, modify, waypoint, color, reset] and [waypoint, modify, waypoint, color, color] with inputs: [reset]
+[06:41:16] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.11.48, for MC 1.21.11
+[06:41:16] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
+[06:41:18] [main/INFO] [minecraft/Main]: No existing world data, creating new world
+[06:41:19] [main/INFO] [minecraft/RecipeManager]: Loaded 1471 recipes
+[06:41:19] [main/INFO] [minecraft/AdvancementTree]: Loaded 1585 advancements
+[06:41:19] [main/INFO] [ne.ne.ne.co.cr.RecipePriorityManager/]: Loaded 0 recipe priority overrides
+[06:41:19] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.21.11
+[06:41:19] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[06:41:19] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[06:41:19] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[06:41:19] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on *:25565
+[06:41:19] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[06:41:19] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[06:41:19] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[06:41:19] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[06:41:20] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "world"
+[06:41:20] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Selecting global world spawn...
+[06:41:24] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Loading 0 persistent chunks...
+[06:41:24] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Preparing spawn area: 100%
+[06:41:24] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Time elapsed: 4432 ms
+[06:41:24] [Server thread/INFO] [minecraft/DedicatedServer]: Done (4.808s)! For help, type "help"
+[06:41:24] [Server thread/INFO] [ne.ne.ne.se.pe.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler

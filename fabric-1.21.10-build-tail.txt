@@ -1,0 +1,26 @@
+Starting a Gradle Daemon (subsequent builds will be faster)
+
+> Configure project :
+Fabric Loom: 1.19.7
+
+> Task :layerJava
+> Task :compileJava FROM-CACHE
+> Task :layerResources
+> Task :processResources
+> Task :classes
+> Task :jar
+> Task :processIncludeJars
+> Task :remapJar FROM-CACHE
+> Task :remapSourcesJar SKIPPED
+> Task :assemble UP-TO-DATE
+> Task :compileTestJava NO-SOURCE
+> Task :processTestResources NO-SOURCE
+> Task :testClasses UP-TO-DATE
+> Task :test NO-SOURCE
+> Task :validateAccessWidener NO-SOURCE
+> Task :check UP-TO-DATE
+> Task :build UP-TO-DATE
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1798094380970.json
+
+BUILD SUCCESSFUL in 32s
+7 actionable tasks: 5 executed, 2 from cache

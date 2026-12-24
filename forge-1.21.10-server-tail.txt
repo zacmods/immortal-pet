@@ -1,0 +1,72 @@
+
+> Configure project :
+Minecraft Maven is up-to-date, took 0:00.768
+
+> Task :layerJava UP-TO-DATE
+> Task :compileJava UP-TO-DATE
+> Task :layerResources UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :slimeLauncherMetadataForForge FROM-CACHE
+
+> Task :runServer
+Slime Launcher setup is up-to-date, took 1711ms
+Launching using main class: net.minecraftforge.bootstrap.ForgeBootstrap
+2026-12-24T06:40:12.572585039Z main WARN Advanced terminal features are not available in this environment
+[06:40:12] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forge_userdev_server, --gameDir, ., --mixin.config=zacs_immortal_pet_collar.mixins.json, --nogui]
+[06:40:12] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.13.1+2-LTS
+[06:40:12] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 10.2.4 starting: java version 21.0.13.1 by Eclipse Adoptium; OS Linux arch amd64 version 7.0.0-1024-azure
+[06:40:12] [main/WARN] [ne.mi.fm.lo.FMLConfig/CORE]: Configuration file /home/runner/work/immortal-pet/immortal-pet/forge/run/config/fml.toml is not correct. Correcting
+[06:40:12] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSkipGLVersions] was corrected from null to []
+[06:40:12] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowLogHelpMessage] was corrected from null to true
+[06:40:12] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowSquir] was corrected from null to false
+[06:40:12] [main/INFO] [ne.mi.fm.lo.FMLConfig/CORE]: Incorrect key [earlyWindowShowCPU] was corrected from null to false
+[06:40:12] [main/INFO] [ne.mi.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forge_userdev_server
+[06:40:12] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=jar:file:///home/runner/.gradle/caches/modules-2/files-2.1/org.spongepowered/mixin/0.8.7/8ab114ac385e6dbdad5efafe28aba4df8120915f/mixin-0.8.7.jar!/ Service=ModLauncher Env=SERVER
+[06:40:14] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/JAR-JAR]: JarJar Candidated for com.github.LlamaLad7:MixinExtras
+[06:40:14] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/JAR-JAR]: 	*mixinextras-forge-0.5.3.jar!/META-INF/jars/MixinExtras-0.5.3.jar
+[06:40:14] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/JAR-JAR]: JarJar Candidated for io.github.llamalad7:mixinextras-forge
+[06:40:14] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/JAR-JAR]: 	*mixinextras-forge-0.5.3.jar
+[06:40:14] [main/INFO] [ne.mi.fm.lo.mo.JarInJarDependencyLocator/JAR-JAR]: Found 2 dependencies adding them to mods collection
+[06:40:14] [main/INFO] [mixin/]: Compatibility level set to JAVA_21
+[06:40:14] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forge_userdev_server' with arguments [--gameDir, ., --nogui]
+[06:40:15] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.3).
+[06:40:20] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Forge mod loading, version 60.1.18, for MC 1.21.10 with MCP 20251007.101210
+[06:40:20] [modloading-worker-0/INFO] [ne.mi.co.MinecraftForge/FORGE]: MinecraftForge v60.1.18 Initialized
+[06:40:20] [modloading-worker-0/INFO] [ne.mi.co.ForgeMod/FORGEMOD]: Opening jdk.naming.dns/com.sun.jndi.dns to java.naming
+[06:40:20] [main/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Configuration file /home/runner/work/immortal-pet/immortal-pet/forge/run/config/forge-common.toml is not correct. Correcting
+[06:40:20] [main/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key general was corrected from null to its default, SynchronizedConfig{DataHolder:{}}. 
+[06:40:20] [main/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key general.logLegacyTagWarnings was corrected from null to its default, OFF. 
+[06:40:20] [main/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key general.channelListLimit was corrected from null to its default, 1024. 
+[06:40:20] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Starting version check at https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json
+[06:40:21] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
+[06:40:21] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/work/immortal-pet/immortal-pet/forge/.gradle/mavenizer/repo/net/minecraftforge/forge/1.21.10-60.1.18/forge-1.21.10-60.1.18.jar%230!/assets/.mcassetsroot' uses unexpected schema
+[06:40:21] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/home/runner/work/immortal-pet/immortal-pet/forge/.gradle/mavenizer/repo/net/minecraftforge/forge/1.21.10-60.1.18/forge-1.21.10-60.1.18.jar%230!/data/.mcassetsroot' uses unexpected schema
+[06:40:21] [Forge Version Check/INFO] [ne.mi.fm.VersionChecker/]: [forge] Found status: UP_TO_DATE Current: 60.1.18 Target: null
+[06:40:22] [main/INFO] [minecraft/Main]: No existing world data, creating new world
+[06:40:23] [main/INFO] [minecraft/RecipeManager]: Loaded 1462 recipes
+[06:40:23] [main/INFO] [minecraft/AdvancementTree]: Loaded 1575 advancements
+[06:40:23] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.21.10
+[06:40:23] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[06:40:23] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[06:40:23] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[06:40:23] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on *:25565
+[06:40:23] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[06:40:23] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[06:40:23] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[06:40:23] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[06:40:23] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[06:40:23] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Configuration file ./world/serverconfig/forge-server.toml is not correct. Correcting
+[06:40:23] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server was corrected from null to its default, SynchronizedConfig{DataHolder:{}}. 
+[06:40:23] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringBlockEntities was corrected from null to its default, false. 
+[06:40:23] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.removeErroringEntities was corrected from null to its default, false. 
+[06:40:23] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.fullBoundingBoxLadders was corrected from null to its default, false. 
+[06:40:23] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.permissionHandler was corrected from null to its default, forge:default_handler. 
+[06:40:23] [Server thread/WARN] [ne.mi.co.ForgeConfigSpec/CORE]: Incorrect key server.advertiseDedicatedServerToLan was corrected from null to its default, true. 
+[06:40:23] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "world"
+[06:40:23] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Selecting global world spawn...
+[06:40:28] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Loading 0 persistent chunks...
+[06:40:28] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Preparing spawn area: 100%
+[06:40:28] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Time elapsed: 5017 ms
+[06:40:28] [Server thread/INFO] [minecraft/DedicatedServer]: Done (5.316s)! For help, type "help"
+[06:40:28] [Server thread/INFO] [ne.mi.se.pe.PermissionAPI/]: Successfully initialized permission handler forge:default_handler

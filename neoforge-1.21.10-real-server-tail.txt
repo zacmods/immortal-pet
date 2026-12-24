@@ -1,0 +1,67 @@
+2026-12-24T06:47:25.362559462Z main WARN Advanced terminal features are not available in this environment
+[06:47:25] [main/INFO] [ne.ne.fm.st.Entrypoint/]: JVM Uptime at startup: 59ms
+[06:47:25] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Starting FancyModLoader version 10.0.32 (DEDICATED_SERVER in PROD)
+[06:47:25] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Game directory: /tmp/tmp.ITZfnJH85W
+[06:47:25] [main/INFO] [ne.ne.fm.lo.EarlyServiceDiscovery/]: Found 2 early service jars (out of 74) in 17ms
+[06:47:25] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Loading FML Early Services:
+[06:47:25] [main/INFO] [ne.ne.fm.lo.FMLLoader/]:  - libraries/net/neoforged/fancymodloader/earlydisplay/10.0.32/earlydisplay-10.0.32.jar
+[06:47:25] [main/INFO] [ne.ne.fm.lo.FMLLoader/]:  - libraries/net/neoforged/fancymodloader/loader/10.0.32/loader-10.0.32.jar
+[06:47:25] [main/INFO] [ne.ne.fm.lo.ImmediateWindowHandler/]: Not loading early display in headless mode.
+[06:47:25] [main/INFO] [ne.ne.fm.lo.mo.lo.GameLocator/]: Failed to find common Minecraft classes and resources on the classpath. Assuming we're launching production.
+[06:47:25] [main/INFO] [ne.ne.fm.lo.mo.lo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[06:47:25] [main/INFO] [ne.ne.fm.lo.mo.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		Immortal Pet Collar 1.0.0+1.21.10 (zacs_immortal_pet_collar)
+		Minecraft 1.21.10 (minecraft)
+		NeoForge 21.10.64 (neoforge)
+[06:47:25] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/tmp/tmp.ITZfnJH85W/libraries/net/fabricmc/sponge-mixin/0.16.5+mixin.0.8.7/sponge-mixin-0.16.5+mixin.0.8.7.jar Service=FML Env=SERVER
+[06:47:25] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Loading FML Plugins:
+[06:47:25] [main/INFO] [ne.ne.fm.lo.FMLLoader/]:  - ~libraries/net/neoforged/neoforge/21.10.64/neoforge-21.10.64-universal.jar > net.neoforged.neoforge-coremods-21.10.64.jar
+[06:47:25] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Building game content classloader:
+ - minecraft (jar(~libraries/net/neoforged/minecraft-server-patched/21.10.64/minecraft-server-patched-21.10.64.jar))
+ - mixinextras.neoforge (jar(~libraries/net/neoforged/neoforge/21.10.64/neoforge-21.10.64-universal.jar > mixinextras-neoforge-0.5.0.jar))
+ - neoforge (jar(~libraries/net/neoforged/neoforge/21.10.64/neoforge-21.10.64-universal.jar))
+ - net.neoforged.fml.generated (empty(VirtualJar/net.neoforged.fml.generated))
+ - zacs_immortal_pet_collar (jar(mods/immortal-pet-collar-neoforge-1.0.0+1.21.10.jar))
+[06:47:25] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Built game content classloader in 24ms
+[06:47:26] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.0).
+[06:47:31] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.10.64, for MC 1.21.10
+[06:47:31] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
+[06:47:32] [main/INFO] [minecraft/Main]: No existing world data, creating new world
+[06:47:33] [main/INFO] [minecraft/RecipeManager]: Loaded 1462 recipes
+[06:47:33] [main/INFO] [minecraft/AdvancementTree]: Loaded 1575 advancements
+[06:47:33] [main/INFO] [ne.ne.ne.co.cr.RecipePriorityManager/]: Loaded 0 recipe priority overrides
+[06:47:33] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.21.10
+[06:47:33] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[06:47:33] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[06:47:33] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[06:47:33] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on *:25565
+[06:47:33] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using epoll channel type
+[06:47:33] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[06:47:33] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[06:47:33] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[06:47:33] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[06:47:33] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "world"
+[06:47:33] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Selecting global world spawn...
+[06:47:37] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Loading 0 persistent chunks...
+[06:47:37] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Preparing spawn area: 100%
+[06:47:37] [Server thread/INFO] [minecraft/LoggingLevelLoadListener]: Time elapsed: 4164 ms
+[06:47:37] [Server thread/INFO] [minecraft/DedicatedServer]: Done (4.425s)! For help, type "help"
+[06:47:37] [Server thread/INFO] [ne.ne.ne.se.pe.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[06:47:38] [Server thread/INFO] [minecraft/MinecraftServer]: No player was found
+[06:47:43] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
+[06:47:44] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[06:47:44] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[06:47:44] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[06:47:44] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[06:47:44] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[06:47:44] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[06:47:44] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[06:47:44] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[06:47:44] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[06:47:44] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[06:47:44] [main/INFO] [ne.ne.fm.lo.FMLLoader/]: Closing FML Loader 64ab9d28
+[06:47:44] [main/INFO] [ne.ne.fm.ModLoader/]: Clearing ModLoader
+REAL-SERVER EXIT 0
