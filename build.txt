@@ -1,0 +1,15 @@
+commit 99af41ba68d0e3ced35986fc54e44c6e8cd6d48b on neoforge-forge: build success
+---- game tests ----
+> Task :deleteGameTestRunDir UP-TO-DATE
+> Task :acceptGameTestEula
+> Task :processGametestResources
+> Task :compileGametestJava
+> Task :gametestClasses
+> Task :runGameTest
+	- fabric-gametest-api-v1 4.0.54+24b2efa972
+	- zacs_immortal_pet_collar_test 1.0.0
+[02:23:02] [main/INFO] (FabricGameTestRunner) Starting test server
+[02:23:05] [Server thread/INFO] (Minecraft) Started game test server
+[02:23:07] [Server thread/INFO] (Minecraft) ========= 8 GAME TESTS COMPLETE IN 1.939 s ======================
+[02:23:07] [Server thread/INFO] (Minecraft) All 8 required tests passed :)
+[02:23:12] [Server thread/INFO] (Minecraft) Game test server shutting down
