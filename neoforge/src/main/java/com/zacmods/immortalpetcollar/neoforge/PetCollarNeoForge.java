@@ -43,6 +43,7 @@ public final class PetCollarNeoForge {
 	public PetCollarNeoForge(IEventBus modBus) {
 		ITEMS.register(modBus);
 		ATTACHMENTS.register(modBus);
+		CollarSync.register(modBus);
 		modBus.addListener(PetCollarNeoForge::addToCreativeTab);
 
 		// Runs before other right-click features, so taking the collar off isn't mistaken for a pet command.

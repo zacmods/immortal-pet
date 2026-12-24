@@ -42,7 +42,7 @@ public final class CollarScreenshots implements ClientModInitializer {
 	private double z;
 	private String tame = "";
 
-	private record Step(int wait, Runnable action) {
+	private record Step(int delay, Runnable action) {
 	}
 
 	@Override
@@ -56,7 +56,7 @@ public final class CollarScreenshots implements ClientModInitializer {
 				plan(client);
 			}
 
-			if (next < steps.size() && ++tick >= steps.get(next).wait()) {
+			if (next < steps.size() && ++tick >= steps.get(next).delay()) {
 				tick = 0;
 				Step step = steps.get(next++);
 
