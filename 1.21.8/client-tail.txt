@@ -1,0 +1,100 @@
+[06:41:12] [Render thread/INFO] (Minecraft) Created: 64x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[06:41:12] [Render thread/INFO] (Minecraft) Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[06:41:12] [Render thread/INFO] (Minecraft) Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[06:41:12] [Render thread/INFO] (Minecraft) Created: 1024x512x0 minecraft:textures/atlas/gui.png-atlas
+[06:41:14] [Render thread/INFO] (Minecraft) Loaded 1408 recipes
+[06:41:14] [Render thread/INFO] (Minecraft) Loaded 1521 advancements
+[06:41:15] [Render thread/INFO] (BiomeModificationImpl) Applied 0 biome modifications to 0 of 65 new biomes in 1.499 ms
+[06:41:15] [Server thread/INFO] (Minecraft) Starting integrated minecraft server version 1.21.8
+[06:41:15] [Server thread/INFO] (Minecraft) Generating keypair
+[06:41:15] [Server thread/INFO] (Minecraft) Preparing start region for dimension minecraft:overworld
+[06:41:15] [Render thread/INFO] (Minecraft) Preparing spawn area: 0%
+[06:41:15] [Render thread/INFO] (Minecraft) Time elapsed: 321 ms
+[06:41:15] [Server thread/INFO] (Minecraft) Changing view distance to 8, from 10
+[06:41:15] [Server thread/INFO] (Minecraft) Changing simulation distance to 12, from 0
+[06:41:17] [Server thread/INFO] (Minecraft) Player26[local:E:fd001e85] logged in with entity id 1 at (-9.5, -60.0, -4.5)
+[06:41:17] [Server thread/INFO] (Minecraft) Player26 joined the game
+[06:41:18] [Render thread/INFO] (Minecraft) Loaded 2 advancements
+[06:41:18] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[06:41:19] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[06:41:19] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[06:41:20] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 16 reached during a single frame. New capacity will be 32.
+[06:41:21] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 32 reached during a single frame. New capacity will be 64.
+[06:41:21] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 64 reached during a single frame. New capacity will be 128.
+[06:41:21] [Server thread/INFO] (Minecraft) Set the time to 6000
+[06:41:21] [Server thread/INFO] (Minecraft) Set the weather to clear
+[06:41:21] [Server thread/INFO] (Minecraft) No entity was found
+[06:41:21] [Server thread/INFO] (Minecraft) Summoned new Wolf
+[06:41:22] [Server thread/INFO] (Minecraft) Applied 4.0 damage to Wolf
+[06:41:23] [Server thread/INFO] (Minecraft) Killed Wolf
+[06:41:25] [Server thread/INFO] (Minecraft) Teleported Wolf to -7.500000, -200.000000, -4.500000
+[06:41:29] [Server thread/INFO] (Minecraft) Killed Wolf
+[06:41:30] [Server thread/INFO] (Minecraft) Killed 11 entities
+[06:41:30] [Server thread/INFO] (Minecraft) Set the time to 6000
+[06:41:30] [Server thread/INFO] (Minecraft) Summoned new Wolf
+[06:41:30] [Server thread/INFO] (Minecraft) Summoned new Wolf
+[06:41:30] [Server thread/INFO] (Minecraft) Summoned new Wolf
+[06:41:30] [Server thread/INFO] (Minecraft) Summoned new Wolf
+[06:41:30] [Server thread/INFO] (Minecraft) Summoned new Wolf
+[06:41:30] [Server thread/INFO] (Minecraft) Teleported Player26 to 30.500000, -60.000000, -4.500000
+[06:41:30] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 128 reached during a single frame. New capacity will be 256.
+[06:41:33] [Server thread/INFO] (Minecraft) Killed 15 entities
+[06:41:33] [Server thread/INFO] (Minecraft) Set the time to 6000
+[06:41:33] [Server thread/INFO] (Minecraft) Summoned new Cat
+[06:41:33] [Server thread/INFO] (Minecraft) Summoned new Cat
+[06:41:33] [Server thread/INFO] (Minecraft) Summoned new Cat
+[06:41:33] [Server thread/INFO] (Minecraft) Summoned new Cat
+[06:41:33] [Server thread/INFO] (Minecraft) Summoned new Cat
+[06:41:33] [Server thread/INFO] (Minecraft) Teleported Player26 to 60.500000, -60.000000, -4.500000
+[06:41:33] [Render thread/INFO] (Minecraft) [System] [CHAT] Wolf was killed
+[06:41:37] [Server thread/INFO] (Minecraft) Killed 10 entities
+[06:41:37] [Server thread/INFO] (Minecraft) Set the time to 6000
+[06:41:37] [Server thread/INFO] (Minecraft) Summoned new Horse
+[06:41:37] [Server thread/INFO] (Minecraft) Summoned new Horse
+[06:41:37] [Server thread/INFO] (Minecraft) Summoned new Donkey
+[06:41:37] [Server thread/INFO] (Minecraft) Summoned new Mule
+[06:41:37] [Server thread/INFO] (Minecraft) Teleported Player26 to 90.500000, -60.000000, -4.500000
+[06:41:37] [Render thread/INFO] (Minecraft) [System] [CHAT] Cat was killed
+[06:41:40] [Server thread/INFO] (Minecraft) Killed 13 entities
+[06:41:40] [Server thread/INFO] (Minecraft) Set the time to 6000
+[06:41:40] [Server thread/INFO] (Minecraft) Summoned new Llama
+[06:41:40] [Server thread/INFO] (Minecraft) Summoned new Llama
+[06:41:40] [Server thread/INFO] (Minecraft) Summoned new Trader Llama
+[06:41:40] [Server thread/INFO] (Minecraft) Teleported Player26 to 120.500000, -60.000000, -4.500000
+[06:41:44] [Server thread/INFO] (Minecraft) Killed 16 entities
+[06:41:44] [Server thread/INFO] (Minecraft) Set the time to 6000
+[06:41:44] [Server thread/INFO] (Minecraft) Summoned new Parrot
+[06:41:44] [Server thread/INFO] (Minecraft) Summoned new Parrot
+[06:41:44] [Server thread/INFO] (Minecraft) Summoned new Parrot
+[06:41:44] [Server thread/INFO] (Minecraft) Summoned new Parrot
+[06:41:44] [Server thread/INFO] (Minecraft) Summoned new Parrot
+[06:41:44] [Server thread/INFO] (Minecraft) Teleported Player26 to 150.500000, -60.000000, -4.500000
+[06:41:47] [Server thread/INFO] (Minecraft) Killed 20 entities
+[06:41:47] [Server thread/INFO] (Minecraft) Set the time to 6000
+[06:41:47] [Server thread/INFO] (Minecraft) Summoned new Wolf
+[06:41:47] [Server thread/INFO] (Minecraft) Summoned new Cat
+[06:41:47] [Server thread/INFO] (Minecraft) Summoned new Horse
+[06:41:47] [Server thread/INFO] (Minecraft) Summoned new Donkey
+[06:41:47] [Server thread/INFO] (Minecraft) Summoned new Llama
+[06:41:47] [Server thread/INFO] (Minecraft) Teleported Player26 to 180.500000, -60.000000, -4.500000
+[06:41:47] [Render thread/INFO] (Minecraft) [System] [CHAT] Parrot was killed
+[06:41:51] [Render thread/INFO] (Minecraft) [STDOUT]: COLLAR CHECK PASSED
+[06:41:51] [Render thread/INFO] (Minecraft) [STDOUT]: COLLAR SCREENSHOTS DONE
+[06:41:51] [Render thread/INFO] (Minecraft) Stopping!
+[06:41:51] [Server thread/INFO] (Minecraft) Player26 lost connection: Disconnected
+[06:41:51] [Server thread/INFO] (Minecraft) Player26 left the game
+[06:41:51] [Server thread/INFO] (Minecraft) Stopping singleplayer server as player logged out
+[06:41:51] [Server thread/INFO] (Minecraft) Stopping server
+[06:41:51] [Server thread/INFO] (Minecraft) Saving players
+[06:41:51] [Server thread/INFO] (Minecraft) Saving worlds
+[06:41:52] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[06:41:52] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[06:41:52] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[06:41:52] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (collartest): All chunks are saved
+[06:41:52] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[06:41:52] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[06:41:52] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/check-1798094456084.json
+
+BUILD SUCCESSFUL in 57s
+11 actionable tasks: 2 executed, 9 up-to-date
